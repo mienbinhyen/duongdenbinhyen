@@ -168,8 +168,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* Menu doc ghim sat ngoai mep phai kho, duoi chan man hinh; nut Tu van lon nhat o duoi cung */
   .paco-fixed-menu{display:flex!important;flex-direction:column!important;align-items:center!important;width:56px!important;right:max(6px,calc(var(--le) - 72px))!important;left:auto!important;top:auto!important;bottom:122px!important;transform:none!important;gap:10px!important}
   .pacoai-nhac{right:max(6px,calc(var(--le) - 72px))!important;left:auto!important;bottom:52px!important;width:56px!important;height:56px!important}
-  .pacoai-nhac + div{right:max(0px,calc(var(--le) - 82px))!important;left:auto!important;bottom:18px!important;width:76px!important;text-align:center!important;box-sizing:border-box!important}
-  .pacoai-nhac + div + div{right:max(6px,calc(var(--le) - 72px))!important;left:auto!important;bottom:122px!important}
+  .pacoai-nhac + div{right:calc(max(6px,calc(var(--le) - 72px)) + 64px)!important;left:auto!important;bottom:65px!important}
+  .pacoai-nhac + div + div{right:max(6px,calc(var(--le) - 72px))!important;left:auto!important;bottom:118px!important}
   /* Mo san noi dung */
   [id^=idx-readmore-]:not([id*=btn]){display:block!important}
   [id^=idx-readmore-btn-],.paco-idx-readmore-collapse{display:none!important}
@@ -427,9 +427,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 /* TIEU DE KHONG TUT DONG (19:50): moi tieu de 1 dong, tu co chu theo be rong */
 @media (min-width:1024px){
-  body .wisdom-section .container-paco{grid-template-columns:auto 1fr!important}
-  body .section-label-wisdom,body .section-label-author,body .section-label-articles,body .section-label-news,body .feedback-title,body .chu-tieu-de,body .book-title-main,body .footer-brand{white-space:nowrap!important}
-  body .section-label-wisdom{font-size:28px!important}
+  body .wisdom-section .container-paco{grid-template-columns:340px 1fr!important}
+  body .section-label-author,body .section-label-articles,body .section-label-news,body .feedback-title,body .chu-tieu-de,body .book-title-main,body .footer-brand{white-space:nowrap!important}
+  body .section-label-wisdom{font-size:32px!important;white-space:normal!important}
   body .pc-2cot .feedback-title{white-space:nowrap!important;font-size:24px!important}
 }
 @media (max-width:1023px){
@@ -506,6 +506,7 @@ html body .chon-item span{color:#666!important}
   html body .paco-trust-col{flex:1 1 100%!important;flex-direction:row!important;width:100%!important}
   html body .paco-trust-col .paco-trust-item{flex:1 1 0!important}
 }
+html body .paco-lb .lb-empty{color:#5f6672!important}
 </style>
 </head>
 <body>
