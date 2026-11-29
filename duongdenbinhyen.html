@@ -545,7 +545,11 @@ html body .news-card-desc{color:#5f6672!important}
 html body .bdt-nguon,html body .bdt-nguon time{color:#5f6672!important}
 html body .section-label{color:var(--vang-chu,#7a5c2e)!important}
 html body .book-description[style*="#008080"]{color:#0b5e5e!important}
-.book-intro-section .container-paco>img.book-image:not(.pc-anh),.book-section-alt .container-paco>img.book-image:not(.pc-anh){break-inside:avoid;display:block;width:100%!important;height:auto!important;margin:6px 0 24px!important;border-radius:14px!important}
+.book-intro-section .container-paco>img.book-image:not(.pc-anh),.book-section-alt .container-paco>img.book-image:not(.pc-anh){break-inside:avoid;display:block;width:100%!important;height:auto!important;margin:6px 0 24px!important;border-radius:14px!important;aspect-ratio:auto!important;object-fit:contain!important;position:static!important;grid-row:auto!important}
+/* Khoang dem sau banner cho trang con (khoi dau khong phai wisdom) (29/11 22:00) */
+.pc-sau-banner{display:block;height:150px}
+.pc-sau-banner + .wisdom-section{padding-top:100px!important}
+@media (max-width:1023px){.pc-sau-banner{height:40px}.pc-sau-banner + .wisdom-section{padding-top:44px!important}}
 </style>
 </head>
 <body>
@@ -750,6 +754,7 @@ window.addEventListener('scroll', function() {
 
 
 
+<div class="pc-sau-banner" aria-hidden="true"></div>
 <section class="wisdom-section">
 <div class="container-paco">
 <h1 class="section-label-wisdom">
