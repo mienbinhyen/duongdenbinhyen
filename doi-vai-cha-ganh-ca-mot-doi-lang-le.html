@@ -706,7 +706,596 @@ body {
         .paco-nav-badge { width: 28px; height: 28px; }
     }
 </style>
-<link rel="preload" as="image" href="banner-mien-binh-yen.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style id="paco-may-tinh">
+/* ===== GIAO DIEN MAY TINH (>=1024px) - KHO NOI DUNG 1084px = dung kho pacokoc (.wrap 1140 - 2x28) - BAN THU Em ECO 29/11/2026. Dien thoai giu nguyen. =====
+   Mau: nen nga #faf7f1, xanh dem #14213d, vang sam-panh #b08d57, vien #ece4d6 */
+@media (min-width:1024px){
+  :root{--nen:#faf7f1;--dam:#14213d;--vang:#b08d57;--vien:#ece4d6;--khung:min(1084px,calc(100vw - 160px))}
+  body{background:var(--nen)!important}
+  .paco-page-wrap{max-width:none!important;background:transparent!important}
+  .paco-page-wrap, .paco-page-wrap p, .paco-page-wrap li, .paco-page-wrap span, .paco-page-wrap a, .paco-page-wrap div, .paco-page-wrap td, .paco-page-wrap button, .paco-page-wrap input, .paco-page-wrap label{font-family:'Times New Roman',Times,serif!important}
+  .paco-page-wrap h1, .paco-page-wrap h2, .paco-page-wrap h3, .paco-page-wrap h4{font-family:'Times New Roman',Times,serif!important;color:var(--dam)!important;letter-spacing:0!important;text-transform:none!important}
+  .paco-page-wrap p{line-height:1.75!important;color:#3a4253}
+  /* Thanh dau trang */
+  .header-fixed-container{background:rgba(255,255,255,.92)!important;border-bottom:1px solid var(--vien)!important;box-shadow:0 2px 18px rgba(20,33,61,.05)!important;height:66px}
+  .paco-brand{max-width:var(--khung);margin:0 auto!important;text-align:left!important;line-height:66px!important;padding:0 20px!important;box-sizing:border-box}
+  .paco-part,.books-part{font-family:'Times New Roman',Times,serif!important;text-shadow:none!important;-webkit-text-stroke:0!important;letter-spacing:3px!important}
+  .paco-part{color:var(--dam)!important;font-size:26px!important}
+  .books-part{color:var(--vang)!important;font-size:19px!important}
+  .menu-paco{top:16px!important;right:max(20px,calc((100vw - var(--khung))/2))!important;color:var(--dam)!important}
+  .noidung-menu{top:66px!important;right:max(20px,calc((100vw - var(--khung))/2))!important;border-color:var(--vien)!important;border-radius:10px!important}
+  /* Menu chan (dien thoai) -> thanh menu ngang tren dau trang */
+  .paco-bottom-nav{top:0!important;bottom:auto!important;left:auto!important;right:max(64px,calc((100vw - var(--khung))/2 + 44px))!important;transform:none!important;width:auto!important;max-width:none!important;height:66px;padding:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;align-items:center!important;gap:30px;z-index:10001!important}
+  .paco-nav-item{flex:none!important;flex-direction:row!important;gap:0!important;font-size:15px!important;font-weight:500!important;color:var(--dam)!important}
+  .paco-nav-item:hover{color:var(--vang)!important}
+  .paco-nav-badge,.paco-nav-center-circle{display:none!important}
+  .paco-nav-item:last-child{background:var(--dam);color:#fff!important;padding:9px 20px;border-radius:999px}
+  .paco-nav-item:last-child:hover{background:var(--vang)}
+  /* Bo cac nut noi ben phai cho gon */
+  .paco-fixed-menu{display:none!important}
+  /* Banner rong theo khung */
+  
+  /* Khung noi dung */
+  .container-paco,.feedback-wrapper{max-width:var(--khung)!important}
+  .paco-product-grid,.paco-product-title-wrap{max-width:var(--khung)!important;gap:28px!important}
+  .paco-product-card{border-radius:16px!important;padding:14px!important;box-shadow:0 10px 30px rgba(20,33,61,.08)!important;border:1px solid var(--vien);transition:transform .25s,box-shadow .25s}
+  .paco-product-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(20,33,61,.12)!important}
+  .paco-product-card img{border-radius:12px}
+  .paco-product-buttons a,.paco-product-buttons button{border-radius:999px!important}
+  .paco-product-buttons a:last-child,.paco-product-buttons button:last-child{background:var(--dam)!important;border-color:var(--dam)!important}
+  /* Cac phan xen ke nen */
+  .container-paco-articles,.container-paco-news{max-width:var(--khung)!important;border-color:var(--vien)!important;border-radius:16px!important}
+  /* Chan trang */
+  .paco-footer{background:var(--dam)!important;border-top:3px solid var(--vang)!important}
+  .footer-container{max-width:var(--khung)!important}
+  .footer-brand{border-left-color:var(--vang)!important;font-family:'Times New Roman',Times,serif!important}
+  .paco-stats-box{max-width:var(--khung)!important;background:var(--dam)!important}
+  .header-fixed-container{display:flex!important;align-items:center!important;padding:0 max(20px,calc((100vw - var(--khung))/2))!important;box-sizing:border-box!important}
+  .paco-brand{width:100%!important;line-height:normal!important;margin:0!important;padding:0!important;max-width:none!important}
+  /* Mot kho duy nhat 1100px cho moi khoi */
+  .feedback-wrapper,.paco-stats-box{box-sizing:border-box!important}
+  .paco-product-grid,.paco-product-title-wrap{padding:0!important}
+  .paco-page-wrap section[style*='max-width: 800px']{max-width:var(--khung)!important;padding:0!important}
+  /* Khoi gioi thieu sach: 2 cot (anh doc + chu), dao ben xen ke */
+  .book-intro-section .container-paco,.book-section-alt .container-paco{display:grid!important;grid-template-columns:500px 1fr;column-gap:64px;align-items:start}
+  .book-intro-section .container-paco>*,.book-section-alt .container-paco>*{grid-column:2;margin-left:0!important;margin-right:0!important;max-width:none!important;width:auto!important;text-align:left!important}
+  .book-intro-section .container-paco>img.book-image,.book-section-alt .container-paco>img.book-image{grid-column:1;grid-row:1/span 9;width:100%!important;height:auto!important;aspect-ratio:4/5!important;object-fit:cover!important;object-position:center!important;border-radius:18px!important;box-shadow:0 18px 50px rgba(20,33,61,.14)!important;margin:0!important;position:sticky;top:96px}
+  .book-section-alt + .book-section-alt .container-paco{grid-template-columns:1fr 500px}
+  .book-section-alt + .book-section-alt .container-paco>*{grid-column:1}
+  .book-section-alt + .book-section-alt .container-paco>img.book-image{grid-column:2}
+  .paco-action-wrapper{display:grid!important;grid-template-columns:1fr 1fr;gap:12px!important;justify-content:start!important;margin-top:20px!important}
+  .paco-action-wrapper a{width:auto!important;margin:0!important}
+  .section-label{display:inline-block!important;color:var(--vang)!important;font-size:13px!important;letter-spacing:2px!important;text-transform:uppercase!important;font-weight:600!important;margin-bottom:10px!important}
+  .book-title-main{font-size:38px!important;line-height:1.2!important;margin:0 0 6px!important}
+  .book-title-sub{color:var(--vang)!important;font-style:italic;margin-bottom:18px!important;display:block}
+  /* Nen xen ke deu + khoang cach deu 96px */
+  .wisdom-section,.book-section-alt,.paco-news-section,.paco-social-section{background:#fff!important}
+  .book-intro-section,.book-section-alt + .book-section-alt,.author-talk-section,.paco-articles-section,.paco-feedback-box,.paco-main-container{background:var(--nen)!important}
+  .wisdom-section,.book-intro-section,.book-section-alt,.author-talk-section,.paco-articles-section,.paco-news-section,.paco-feedback-box,.paco-social-section,.paco-main-container{padding-top:96px!important;padding-bottom:96px!important}
+  /* Thang mep: binh luan, slider; bo thut dau dong; tieu de cung mau */
+  .paco-lb{max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+  .slider-container{margin-left:0!important;margin-right:0!important;max-width:none!important}
+  .paco-page-wrap p{text-indent:0!important}
+  .paco-page-wrap [class*='title'],.paco-page-wrap [class*='heading'],.paco-page-wrap [class*='tieu-de']{color:var(--dam)!important}
+}
+/* ===== SUA 29/11/2026 17:00 (Em ECO): kho bang nhau 1084px, menu doc ghim ngoai mep phai duoi chan, khoi sach + tac gia 2 cot kieu trang bao ===== */
+.pc-anh{display:none}
+@media (min-width:1024px){
+  :root{--le:max(20px,calc((100vw - var(--khung))/2))}
+  .paco-page-wrap h1,.paco-page-wrap h2,.paco-page-wrap h3,.paco-page-wrap h4,.paco-part,.books-part,.footer-brand{font-family:'Times New Roman',Times,serif!important}
+  .paco-page-wrap .container-paco p{text-align:justify!important}
+  .paco-page-wrap .container-paco>p:has(+ [id^=idx-readmore-]){margin-bottom:0!important}
+  [id^=idx-readmore-]>p:first-child{margin-top:0!important}
+  /* Moi khoi cung kho voi thanh dau trang */
+  .container-paco,.feedback-wrapper,.paco-product-grid,.paco-product-title-wrap,.container-paco-articles,.container-paco-news,.footer-container,.paco-stats-box,.paco-page-wrap section[style*='max-width: 800px']{max-width:var(--khung)!important;margin-left:var(--le)!important;margin-right:auto!important;box-sizing:border-box!important}
+  .wisdom-section,.book-intro-section,.book-section-alt,.author-talk-section,.paco-articles-section,.paco-news-section,.paco-feedback-box,.paco-social-section,.paco-main-container,.paco-footer{padding-left:0!important;padding-right:0!important}
+  /* Menu doc ghim sat ngoai mep phai kho, duoi chan man hinh; nut Tu van lon nhat o duoi cung */
+  .paco-fixed-menu{display:flex!important;flex-direction:column!important;align-items:center!important;width:56px!important;right:max(6px,calc(var(--le) - 72px))!important;left:auto!important;top:auto!important;bottom:122px!important;transform:none!important;gap:10px!important}
+  .pacoai-nhac{right:max(6px,calc(var(--le) - 72px))!important;left:auto!important;bottom:52px!important;width:56px!important;height:56px!important}
+  .pacoai-nhac + div{right:calc(max(6px,calc(var(--le) - 72px)) + 64px)!important;left:auto!important;bottom:65px!important}
+  .pacoai-nhac + div + div{right:max(6px,calc(var(--le) - 72px))!important;left:auto!important;bottom:118px!important}
+  /* Mo san noi dung */
+  [id^=idx-readmore-]:not([id*=btn]){display:block!important}
+  [id^=idx-readmore-btn-],.paco-idx-readmore-collapse{display:none!important}
+  /* Khoi sach: 2 cot kieu trang bao - tieu de, hinh, noi dung, binh luan, nut; doc tu cot trai sang cot phai */
+  .book-intro-section .container-paco,.book-section-alt .container-paco{display:block!important;column-count:2;column-gap:56px;column-fill:balance;padding:0!important}
+  .book-intro-section .container-paco>*,.book-section-alt .container-paco>*{margin-left:0!important;margin-right:0!important;max-width:none!important;width:auto!important}
+  .book-intro-section .container-paco>.section-label,.book-section-alt .container-paco>.section-label{display:block!important}
+  .book-title-main,.book-title-sub,.pc-anh,.pc-cot-anh,.paco-action-wrapper{break-inside:avoid}
+  .book-title-main{display:block!important}
+  .book-intro-section .container-paco>img.pc-anh,.book-section-alt .container-paco>img.pc-anh{display:block!important;width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;margin:4px 0 24px!important;border-radius:16px!important;box-shadow:0 18px 50px rgba(20,33,61,.14)!important;position:static!important}
+  .pc-cot-anh img.book-image{display:none!important}
+  .pc-cot-anh{margin:24px 0 0!important}
+  .pc-cot-anh .paco-lb{margin:0!important;width:auto!important}
+  .paco-action-wrapper{margin-top:20px!important}
+  /* Tac gia: cung kieu 2 cot trang bao - anh, noi dung, binh luan */
+  .author-talk-section .container-paco{display:block!important;column-count:2;column-gap:56px;column-fill:balance}
+  .author-talk-section .container-paco>*{margin-left:0!important;margin-right:0!important}
+  .author-talk-section .container-paco>.section-label-author{column-span:all}
+  .author-talk-section .container-paco>img.author-image{display:block!important;margin:0 auto 24px!important;break-inside:avoid}
+  .author-talk-section .container-paco>.paco-lb{break-inside:avoid;margin-top:24px!important}
+  /* Thich/Binh luan */
+  .paco-lb{background:#fff!important;border:1px solid var(--vien)!important;border-radius:14px!important;padding:16px 18px!important;box-shadow:0 8px 24px rgba(20,33,61,.06)!important;box-sizing:border-box!important}
+  .paco-lb .lb-like{background:var(--dam)!important;border-color:var(--dam)!important;color:#fff!important;border-radius:999px!important}
+  .paco-lb .lb-count{color:var(--dam)!important;font-weight:600!important}
+  .paco-lb .lb-empty{color:#7a8090!important}
+  .paco-lb .lb-send{background:transparent!important;color:var(--dam)!important;border:1px solid var(--dam)!important;border-radius:999px!important}
+  .paco-lb .lb-send:hover{background:var(--dam)!important;color:#fff!important}
+  /* Tieu de dong bo */
+  .section-label,.section-label-author,.section-label-articles,.section-label-news,.section-label-wisdom{color:var(--vang)!important;border-left:0!important;padding-left:0!important;font-size:14px!important;letter-spacing:2px!important;font-weight:600!important;text-transform:uppercase!important}
+  .section-label-author,.section-label-articles,.section-label-news,.section-label-wisdom,.feedback-title{display:block!important;text-align:center!important;color:var(--dam)!important;font-size:22px!important;letter-spacing:3px!important;margin-bottom:28px!important}
+  .section-label-author::after,.section-label-articles::after,.section-label-news::after,.section-label-wisdom::after{content:'';display:block;width:56px;height:2px;background:var(--vang);margin:12px auto 0}
+  .chu-tieu-de{color:var(--dam)!important}
+  .chu-tieu-de svg path{fill:var(--vang)!important}
+  .duong-ke{background:var(--vang)!important;border-color:var(--vang)!important;opacity:.5}
+  /* 2 cot: tieu de trai, noi dung phai */
+  .wisdom-section .container-paco{display:grid!important;grid-template-columns:340px 1fr;column-gap:40px;align-items:center}
+  .feedback-wrapper{display:grid!important;grid-template-columns:300px 1fr;column-gap:56px;align-items:center}
+  .container-paco-news{display:grid!important;grid-template-columns:1fr auto;column-gap:56px;align-items:center;text-align:left!important}
+  .wisdom-section .section-label-wisdom,.feedback-wrapper .feedback-title,.container-paco-news .section-label-news{text-align:left!important;margin:0!important}
+  .wisdom-section .section-label-wisdom{font-size:32px!important;line-height:1.35!important;letter-spacing:2px!important}
+  .section-label-wisdom::after,.section-label-news::after{margin:12px 0 0!important}
+  .container-paco-news .section-sub-news{grid-column:1;text-align:left!important;margin:10px 0 0!important}
+  .container-paco-news .news-view-all{grid-column:2;grid-row:1/span 2;margin:0!important}
+  .wisdom-section .wisdom-description{margin:0!important}
+  .feedback-wrapper .feedback-title{color:#fff!important}
+  .feedback-wrapper .feedback-title::after{content:'';display:block;width:56px;height:2px;background:var(--vang);margin:12px 0 0}
+}
+/* Tieu de Loi Thi Tham giu 1 dong (17:00) */
+@media (min-width:1024px){.book-section-alt:has([data-p*="loi-thi-tham"]) .book-title-main{font-size:36px!important;white-space:nowrap}}
+/* Tieu de sach sang hon + diem nhan tach khoi sach (17:05) */
+@media (min-width:1024px){
+  .book-title-main{font-weight:800!important;letter-spacing:.5px!important;background:linear-gradient(90deg,#14213d 0%,#24365f 55%,#b08d57 120%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:2px}
+  .book-title-sub{color:var(--vang)!important;font-size:19px!important;font-weight:500!important;margin-bottom:22px!important}
+  .book-title-sub::after{content:'';display:block;width:64px;height:2px;background:linear-gradient(90deg,var(--vang),rgba(176,141,87,0));margin-top:16px}
+  .book-section-alt ~ .book-section-alt{background:var(--nen)!important}
+  .book-section-alt{position:relative!important;border-top:1px solid var(--vien)!important}
+  .book-section-alt::before{content:'';position:absolute;top:-7px;left:50%;width:12px;height:12px;background:var(--vang);transform:translateX(-50%) rotate(45deg);box-shadow:0 0 0 6px #fff,0 0 0 7px var(--vien)}
+}
+/* Sua font tieu de: bo bong chu, bo chu chuyen mau, dam 700; Loi Thi Tham tu co theo be rong cot (17:10) */
+@media (min-width:1024px){
+  .section-label,.section-label-wisdom,.section-label-author,.section-label-articles,.section-label-news,.chu-tieu-de,.feedback-title,.book-title-main,.book-title-sub,.footer-brand{text-shadow:none!important;-webkit-text-stroke:0!important}
+  .book-title-main{font-weight:700!important;letter-spacing:0!important;background:none!important;-webkit-text-fill-color:var(--dam)!important;color:var(--dam)!important}
+  .book-section-alt:has([data-p*="loi-thi-tham"]) .book-title-main{font-size:min(36px,calc((min(var(--khung),100vw - 40px) - 56px) / 30))!important;white-space:nowrap!important}
+}
+/* Tach khoi bang nen xen ke + hat kim cuong vang; tieu de Lora (serif) sang trong; link vang; nut xanh dam (17:15) */
+@media (min-width:1024px){
+  body .book-intro-section,body .book-section-alt ~ .book-section-alt,body .paco-articles-section,body .paco-feedback-box,body .paco-main-container{background:var(--nen)!important}
+  body .book-intro-section + .book-section-alt,body .author-talk-section,body .paco-news-section,body .paco-social-section,body .wisdom-section{background:#fff!important}
+  body .book-intro-section,body .book-section-alt,body .author-talk-section,body .paco-articles-section,body .paco-news-section,body .paco-feedback-box,body .paco-social-section,body .paco-main-container{position:relative!important;border-top:1px solid var(--vien)!important}
+  body .book-intro-section::before,body .book-section-alt::before,body .author-talk-section::before,body .paco-articles-section::before,body .paco-news-section::before,body .paco-feedback-box::before,body .paco-social-section::before,body .paco-main-container::before{content:'';position:absolute;top:-7px;left:50%;width:12px;height:12px;background:var(--vang);transform:translateX(-50%) rotate(45deg);box-shadow:0 0 0 6px #fff,0 0 0 7px var(--vien);z-index:2}
+  .book-title-main,.section-label-author,.section-label-articles,.section-label-news,.section-label-wisdom,.feedback-title,.chu-tieu-de{font-family:'Times New Roman',Times,serif!important;font-weight:600!important}
+  .book-title-main{letter-spacing:.5px!important;color:var(--dam)!important;-webkit-text-fill-color:var(--dam)!important}
+  .book-title-sub{font-family:'Times New Roman',Times,serif!important;font-style:italic!important;font-weight:500!important;color:var(--vang)!important}
+  .paco-page-wrap .container-paco p a,.paco-page-wrap .container-paco p a:visited{color:var(--vang)!important;text-decoration:none!important;border-bottom:1px solid rgba(176,141,87,.45)}
+  .paco-action-wrapper a.paco-btn-oval{border:1.5px solid var(--dam)!important;color:var(--dam)!important;background:#fff!important;box-shadow:none!important}
+  .paco-action-wrapper a.paco-btn-oval *{color:inherit!important}
+  .paco-action-wrapper a.paco-btn-oval:first-child{background:var(--dam)!important;color:#fff!important}
+  .paco-action-wrapper a.paco-btn-oval:first-child s,.paco-action-wrapper a.paco-btn-oval:first-child del{color:rgba(255,255,255,.65)!important}
+  .paco-action-wrapper a.paco-btn-oval:hover{background:var(--vang)!important;border-color:var(--vang)!important;color:#fff!important}
+}
+/* Tieu de Lora thang quy tac font chung; form dat sach: cot cam ket gon, dinh khi cuon; thanh "Vui long chon" gon (17:20) */
+@media (min-width:1024px){
+  .paco-page-wrap .book-title-main,.paco-page-wrap .section-label-author,.paco-page-wrap .section-label-articles,.paco-page-wrap .section-label-news,.paco-page-wrap .section-label-wisdom,.paco-page-wrap .feedback-title,.paco-page-wrap .chu-tieu-de,.paco-page-wrap .book-title-sub{font-family:'Times New Roman',Times,serif!important}
+  .paco-trust-col{justify-content:flex-start!important;gap:16px!important;align-self:flex-start!important;position:sticky!important;top:90px!important;height:auto!important}
+  .paco-trust-item{flex:0 0 auto!important;height:auto!important;min-height:0!important;justify-content:flex-start!important;padding:22px 16px!important}
+  #daChon.da-chon{display:table!important;width:auto!important;margin:12px auto!important;padding:6px 20px!important;border-radius:999px!important;font-size:13px!important}
+}
+/* MOT FONT CHUNG (17:35 doi sang Times New Roman); tieu de lon, chu in, dam; khoi Cam nhan chu trang de doc (17:25) */
+@media (min-width:1024px){
+  .paco-page-wrap .book-title-main,.paco-page-wrap .book-title-sub,.paco-page-wrap .section-label-author,.paco-page-wrap .section-label-articles,.paco-page-wrap .section-label-news,.paco-page-wrap .section-label-wisdom,.paco-page-wrap .feedback-title,.paco-page-wrap .chu-tieu-de,.paco-page-wrap .ebook-center-title,.paco-page-wrap .footer-brand{font-family:'Times New Roman',Times,serif!important}
+  .paco-page-wrap .book-title-main{font-size:40px!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.5px!important;line-height:1.2!important;color:var(--dam)!important;-webkit-text-fill-color:var(--dam)!important}
+  .paco-page-wrap .book-title-sub{font-size:18px!important;font-weight:500!important;font-style:italic!important;color:var(--vang)!important}
+  .paco-page-wrap .section-label-author,.paco-page-wrap .section-label-articles,.paco-page-wrap .section-label-news,.paco-page-wrap .section-label-wisdom,.paco-page-wrap .feedback-title,.paco-page-wrap .chu-tieu-de{font-size:28px!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:1.5px!important;line-height:1.3!important}
+  .paco-page-wrap .section-label-wisdom{font-size:32px!important}
+  .paco-page-wrap .book-section-alt:has([data-p*="loi-thi-tham"]) .book-title-main{font-size:min(40px,calc((min(var(--khung),100vw - 40px) - 56px) / 30))!important;white-space:nowrap!important}
+  .paco-page-wrap .feedback-wrapper .slide-text{color:rgba(255,255,255,.92)!important;font-size:17px!important}
+  .paco-page-wrap .feedback-wrapper .slide-author{color:var(--vang)!important}
+  .paco-page-wrap .feedback-wrapper{grid-template-columns:400px 1fr!important}
+  .paco-page-wrap .feedback-wrapper .feedback-title{font-size:26px!important;white-space:nowrap!important}
+}
+/* Form dat sach: gia + "Kiem tra ky luong" chung 1 hang; nut Hoan tat gon (17:30) */
+@media (min-width:1024px){
+  #pacoForm{display:grid!important;grid-template-columns:1fr 1fr;column-gap:24px;align-items:center}
+  #pacoForm>*{grid-column:1/-1}
+  #pacoForm>.chon-sach{display:contents!important}
+  #pacoForm>.chon-sach>*{grid-column:1/-1}
+  #pacoForm>.chon-sach>#daChon{grid-column:1!important;justify-self:end!important;margin:16px 0!important}
+  #pacoForm>.chon-sach ~ div:not([id]):not(:empty){grid-column:2!important;justify-self:start!important;text-align:left!important;margin:16px 0!important}
+  #pacoForm>#submitBtn{justify-self:center!important;width:auto!important;min-width:320px!important;max-width:420px!important;padding:12px 40px!important;font-size:16px!important}
+}
+/* Logo hinh thay logo chu tren thanh dau trang (17:50) - dung logo-paco.webp, cat vung chu bang background */
+@media (min-width:1024px){
+  .header-fixed-container a.paco-brand{display:block!important;flex:none!important;width:88px!important;height:40px!important;background:url('logo-paco.webp') no-repeat -18.26px -42.11px/124.22px 124.22px!important;font-size:0!important;line-height:0!important;color:transparent!important;margin:0 0 0 20px!important;padding:0!important}
+  .header-fixed-container a.paco-brand>*{display:none!important}
+}
+/* Banner chu cach dieu 1 dong, hieu ung hien dan + anh vang luot qua, tu chuyen 3 sach (17:55) */
+.pc-banner-chu{display:none}
+@media (min-width:1024px){
+  .pc-banner-chu{display:block;max-width:var(--khung);margin:24px 0 0 var(--le);box-sizing:border-box;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,rgba(176,141,87,.16),rgba(176,141,87,0) 60%),linear-gradient(180deg,#fffdf8,#f6efe3);border:1px solid var(--vien);box-shadow:0 18px 50px rgba(20,33,61,.08);overflow:hidden}
+  .pcb-khung{position:relative;text-align:center;padding:52px 40px 48px}
+  .pcb-truot{position:relative;height:172px;margin:6px 0 10px}
+  .pcb-slide{position:absolute;inset:0;opacity:0;animation:pcbHien 18s infinite}
+  .pcb-slide:nth-child(2){animation-delay:6s}
+  .pcb-slide:nth-child(3){animation-delay:12s}
+  .pcb-ten{margin:0!important;font-family:'Great Vibes',cursive!important;font-size:min(84px,calc((min(var(--khung),100vw - 40px) - 80px) / 10.6))!important;line-height:1.35!important;white-space:nowrap;text-align:center!important;color:var(--dam)!important;background:linear-gradient(100deg,#14213d 0%,#14213d 42%,#d9b77a 50%,#14213d 58%,#14213d 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:pcbAnh 6s linear infinite}
+  .pcb-phu{margin:0!important;font-family:'Times New Roman',Times,serif!important;font-style:italic;font-size:21px!important;color:var(--vang)!important;text-align:center!important;letter-spacing:.5px}
+  @keyframes pcbHien{0%{opacity:0;transform:translateY(14px)}5%{opacity:1;transform:none}30%{opacity:1;transform:none}35%{opacity:0;transform:translateY(-10px)}100%{opacity:0}}
+  @keyframes pcbAnh{0%{background-position:100% 0}100%{background-position:0 0}}
+  @media (prefers-reduced-motion:reduce){.pcb-slide{animation:none}.pcb-slide:first-child{opacity:1}.pcb-ten{animation:none}}
+}
+/* Banner chu: tam bo hieu ung, chi hien 1 tieu de chinh + phu dung yen (18:30) */
+@media (min-width:1024px){
+  /* Hieu ung buoc 1 (18:40): 3 ten sach + ten phu, doi sau moi 5 giay */
+  .pcb-slide{position:absolute!important;inset:0!important;opacity:0;animation:pcbDoi 15s infinite!important}
+  .pcb-slide:nth-child(2){animation-delay:5s!important}
+  .pcb-slide:nth-child(3){animation-delay:10s!important}
+  .pcb-ten{animation:none!important;background:none!important;-webkit-text-fill-color:var(--dam)!important;color:var(--dam)!important}
+  .pcb-khung{padding:48px 40px 44px!important}
+  .pcb-truot{position:relative!important;height:100px!important;margin:0!important}
+  @keyframes pcbDoi{0%{opacity:0;transform:translateY(10px)}5%{opacity:1;transform:none}30%{opacity:1;transform:none}33.4%{opacity:0;transform:translateY(-6px)}100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.pcb-slide{animation:none!important}.pcb-slide:first-child{opacity:1}}
+  .pcb-ten{font-family:'Cormorant Garamond',serif!important;font-weight:700!important;text-transform:uppercase!important;font-size:min(40px,calc((min(var(--khung),100vw - 40px) - 80px) / 25))!important;letter-spacing:.2em!important;line-height:1.3!important;text-shadow:0 1px 0 #fff,0 2px 2px rgba(20,33,61,.18),0 6px 14px rgba(20,33,61,.14)!important}
+  .pc-banner-chu{border-radius:18px 18px 0 0!important;border-bottom:0!important;margin-bottom:0!important;box-shadow:0 14px 30px rgba(20,33,61,.10)!important;position:relative!important;z-index:5!important}
+  body .wisdom-section{position:relative!important;z-index:0!important}
+}
+/* Banner: nen anh bien may (Unsplash, mien phi, CDN tu nen avif/webp), may troi cham, anh mo dan deu tu tren xuong (19:10) */
+@media (min-width:1024px){
+  body .pc-banner-chu{background:transparent!important;overflow:hidden!important;border:0!important;box-shadow:none!important;margin-top:8px!important;margin-bottom:-150px!important;animation:none!important}
+  .pc-banner-chu::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background:url('https://images.unsplash.com/photo-1428908728789-d2de25dbd4e2?w=1400&h=636&fit=crop&crop=focalpoint&fp-x=.5&fp-y=.6&fm=webp&q=45') 0% 78%/120% auto no-repeat;background-image:image-set(url('https://images.unsplash.com/photo-1428908728789-d2de25dbd4e2?w=1400&h=636&fit=crop&crop=focalpoint&fp-x=.5&fp-y=.6&fm=avif&q=45') type('image/avif'),url('https://images.unsplash.com/photo-1428908728789-d2de25dbd4e2?w=1400&h=636&fit=crop&crop=focalpoint&fp-x=.5&fp-y=.6&fm=webp&q=45') type('image/webp'));animation:pcbMay 60s ease-in-out infinite alternate;-webkit-mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,0) 100%)}
+  .pc-banner-chu::after{content:''!important;position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 55% 60% at 50% 35%,rgba(255,255,255,.45),rgba(255,255,255,0) 72%)}
+  body .wisdom-section{padding-top:250px!important}
+  body{background:var(--nen) linear-gradient(#fff,#fff) 0 0/100% 800px no-repeat!important}
+  body .pc-banner-chu .pcb-khung{padding:94px 40px 200px!important;position:relative;z-index:1}
+  .pc-banner-chu .pcb-phu{color:#8a6a3a!important}
+  @keyframes pcbMay{from{background-position:0% 78%}to{background-position:100% 78%}}
+  @media (prefers-reduced-motion:reduce){.pc-banner-chu::before{animation:none!important}}
+  /* May bay tiem kich (anh Ong Paco gui, da tach nen, 300x152, ~9KB), bay cheo tu phai sang trai, xa dan (19:28). */
+  .pc-banner-chu .pcb-khung::before{content:'';position:absolute;z-index:-1;pointer-events:none;top:0;left:0;width:150px;height:76px;background:url('may-bay.webp') center/contain no-repeat;filter:drop-shadow(0 10px 10px rgba(20,33,61,.2));opacity:0;animation:pcbBay 16s cubic-bezier(.45,.05,.55,.95) infinite}
+  @keyframes pcbBay{
+    0%{transform:translate(1120px,300px) scale(1.15) rotate(10deg);opacity:0}
+    6%{opacity:1}
+    45%{transform:translate(600px,215px) scale(.8) rotate(9deg);opacity:1}
+    70%{transform:translate(120px,150px) scale(.5) rotate(8deg);opacity:.9}
+    78%,100%{transform:translate(-60px,120px) scale(.4) rotate(8deg);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.pc-banner-chu .pcb-khung::before{animation:none;display:none}}
+}
+/* Bai viet moi + Cam nhan doc gia: 2 cot tren may tinh (19:35); dien thoai: wrapper trong suot */
+.pc-2cot{display:contents}
+@media (min-width:1024px){
+  .pc-2cot{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:var(--khung);margin:0 0 0 var(--le);padding:96px 0;box-sizing:border-box;position:relative}
+  .pc-2cot>section{padding:0!important;background:none!important;border:0!important;display:flex}
+  .pc-2cot>section::before{content:none!important}
+  .pc-2cot .container-paco-news,.pc-2cot .feedback-wrapper{display:flex!important;flex-direction:column!important;justify-content:center;align-items:flex-start!important;width:100%;max-width:none!important;margin:0!important;padding:40px 44px!important;box-sizing:border-box!important;border-radius:16px!important}
+  .pc-2cot .container-paco-news{background:#fff!important;border:1px solid var(--vien)!important;box-shadow:0 10px 30px rgba(20,33,61,.06)!important}
+  .pc-2cot .section-sub-news{margin:14px 0 26px!important}
+  .pc-2cot .news-view-all{margin:0!important;background:var(--dam)!important;border-radius:999px!important;padding:12px 28px!important}
+  .pc-2cot .feedback-title{margin:0 0 20px!important;white-space:normal!important}
+  .pc-2cot .slider-container{width:100%}
+  .pc-2cot .slide-text{text-align:left!important}
+}
+/* Chan trang: bo dem lien nen xanh dam voi footer; khoi tu khoa gon (19:38) */
+@media (min-width:1024px){
+  body .paco-stats-box{max-width:none!important;width:100%!important;margin:0!important;padding:14px 0!important;border:0!important;border-top:1px solid rgba(255,255,255,.08)!important;border-bottom:1px solid rgba(255,255,255,.08)!important;border-radius:0!important;box-shadow:none!important;background:var(--dam)!important}
+  body .paco-footer{margin:0!important}
+  body .paco-footer:has(.footer-seo){border-top:0!important;padding-bottom:16px!important}
+  body .paco-footer:not(:has(.footer-seo)){padding-bottom:16px!important}
+  body .footer-seo{padding-top:6px!important;border-top:0!important}
+  body .footer-seo>p{margin:4px 0!important}
+  body .footer-seo .footer-copyright{margin-top:10px!important;padding-top:10px!important}
+}
+/* Menu thanh ghim chuyen nghiep (19:45): chu thuong vua, xam xanh; re chuot xanh dam + gach vang; Gio hang nut dac co bieu tuong */
+@media (min-width:1024px){
+  body .header-fixed-container{height:72px!important;background:rgba(255,255,255,.96)!important;backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid #eee6d8!important;box-shadow:0 1px 0 rgba(20,33,61,.03),0 8px 24px rgba(20,33,61,.04)!important}
+  body .paco-bottom-nav{height:72px!important;gap:40px!important}
+  body .paco-nav-item{position:relative!important;font-size:16px!important;font-weight:400!important;letter-spacing:.01em!important;text-transform:none!important;color:#4a5468!important;padding:8px 0!important;transition:color .2s}
+  body .paco-nav-item::after{content:'';position:absolute;left:50%;bottom:0;width:18px;height:2px;margin-left:-9px;border-radius:2px;background:var(--vang);opacity:.55;transition:opacity .2s,width .2s,margin-left .2s}
+  body .paco-nav-item:hover{color:var(--dam)!important}
+  body .paco-nav-item:hover::after{opacity:1;width:28px;margin-left:-14px}
+  body .paco-nav-item:last-child{display:inline-flex!important;align-items:center;gap:8px!important;margin-left:8px;background:var(--dam)!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:10px 22px 10px 18px!important;font-weight:500!important;box-shadow:0 6px 16px rgba(20,33,61,.18);transition:background .2s,box-shadow .2s}
+  body .paco-nav-item:last-child::before{content:'';width:18px;height:18px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M6 7h12l-1 13H7L6 7Z'/><path d='M9 7a3 3 0 0 1 6 0'/></svg>") center/contain no-repeat}
+  body .paco-nav-item:last-child::after{content:none}
+  body .paco-nav-item:last-child:hover{background:#0c1630!important;color:#fff!important;box-shadow:0 8px 20px rgba(20,33,61,.26)}
+  body .menu-paco{top:20px!important}
+  body .noidung-menu{top:72px!important}
+}
+/* ===== BAN DIEN THOAI (<1024px) 29/11/2026 19:45 (Em ECO): mau + font, banner chu may + may bay, khoi sach 1 cot, logo hinh, chan trang gon. GIU "Xem them", GIU menu day ===== */
+@media (max-width:1023px){
+  :root{--nen:#faf7f1;--dam:#14213d;--vang:#b08d57;--vien:#ece4d6}
+  /* Thanh dau: logo hinh */
+  .header-fixed-container{background:rgba(255,255,255,.96)!important;border-bottom:1px solid var(--vien)!important;box-shadow:0 4px 14px rgba(20,33,61,.05)!important;height:52px!important}
+  .header-fixed-container a.paco-brand{display:block!important;width:77px!important;height:35px!important;margin:8px 0 0 15px!important;background:url('logo-paco.webp') no-repeat -16px -36.8px/108.7px 108.7px!important;font-size:0!important;color:transparent!important}
+  .header-fixed-container a.paco-brand>*{display:none!important}
+  .menu-paco{color:var(--dam)!important}
+  /* Banner chu tren nen may + may bay */
+  .pc-banner-chu{display:block!important;position:relative;overflow:hidden;margin:0 0 -40px!important;padding:0}
+  .pc-banner-chu::before{content:'';position:absolute;inset:0;z-index:0;background:url('https://images.unsplash.com/photo-1428908728789-d2de25dbd4e2?w=900&h=640&fit=crop&crop=focalpoint&fp-x=.5&fp-y=.6&fm=webp&q=45') 50% 70%/cover no-repeat;background-image:image-set(url('https://images.unsplash.com/photo-1428908728789-d2de25dbd4e2?w=900&h=640&fit=crop&crop=focalpoint&fp-x=.5&fp-y=.6&fm=avif&q=45') type('image/avif'),url('https://images.unsplash.com/photo-1428908728789-d2de25dbd4e2?w=900&h=640&fit=crop&crop=focalpoint&fp-x=.5&fp-y=.6&fm=webp&q=45') type('image/webp'));-webkit-mask-image:linear-gradient(180deg,#000 60%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 60%,rgba(0,0,0,0) 100%)}
+  .pc-banner-chu::after{content:'';position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 80% 55% at 50% 38%,rgba(255,255,255,.5),rgba(255,255,255,0) 72%)}
+  .pc-banner-chu .pcb-khung{position:relative;z-index:1;text-align:center;padding:52px 18px 120px}
+  .pcb-truot{position:relative;height:120px}
+  .pcb-slide{position:absolute;inset:0;opacity:0;animation:pcbDoi 15s infinite}
+  .pcb-slide:nth-child(2){animation-delay:5s}
+  .pcb-slide:nth-child(3){animation-delay:10s}
+  .pcb-ten{margin:0!important;font-family:'Cormorant Garamond',serif!important;font-weight:700!important;text-transform:uppercase;font-size:26px!important;letter-spacing:.14em;line-height:1.3!important;color:var(--dam)!important;text-align:center!important;text-shadow:0 1px 0 #fff,0 2px 2px rgba(20,33,61,.18),0 6px 14px rgba(20,33,61,.14)}
+  .pcb-phu{margin:8px 0 0!important;font-family:'Times New Roman',Times,serif!important;font-style:italic;font-size:16px!important;color:#8a6a3a!important;text-align:center!important}
+  @keyframes pcbDoi{0%{opacity:0;transform:translateY(10px)}5%{opacity:1;transform:none}30%{opacity:1;transform:none}33.4%{opacity:0;transform:translateY(-6px)}100%{opacity:0}}
+  .pc-banner-chu .pcb-khung::before{content:'';position:absolute;z-index:-1;pointer-events:none;top:0;left:0;width:90px;height:46px;background:url('may-bay.webp') center/contain no-repeat;filter:drop-shadow(0 8px 8px rgba(20,33,61,.2));opacity:0;animation:pcbBayDt 14s cubic-bezier(.45,.05,.55,.95) infinite}
+  @keyframes pcbBayDt{0%{transform:translate(420px,200px) scale(1.1) rotate(10deg);opacity:0}6%{opacity:1}70%{transform:translate(40px,150px) scale(.55) rotate(8deg);opacity:.9}78%,100%{transform:translate(-60px,140px) scale(.45) rotate(8deg);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.pcb-slide{animation:none}.pcb-slide:first-child{opacity:1}.pc-banner-chu .pcb-khung::before{display:none}}
+  /* Tieu de + mau */
+  .section-label,.section-label-wisdom,.section-label-author,.section-label-articles,.section-label-news{color:var(--dam)!important;border-left:0!important;padding-left:0!important;text-shadow:none!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:1px!important;text-align:center!important}
+  .section-label-wisdom::after,.section-label-author::after,.section-label-articles::after,.section-label-news::after{content:'';display:block;width:48px;height:2px;background:var(--vang);margin:10px auto 0}
+  .section-label{color:var(--vang)!important;font-size:13px!important;letter-spacing:2px!important}
+  .book-title-main{color:var(--dam)!important;font-weight:700!important;text-transform:uppercase;text-shadow:none!important;-webkit-text-stroke:0!important}
+  .book-title-sub{color:var(--vang)!important;font-style:italic;text-shadow:none!important}
+  .chu-tieu-de{color:var(--dam)!important;text-shadow:none!important}
+  .chu-tieu-de svg path{fill:var(--vang)!important}
+  .feedback-title{text-shadow:none!important}
+  /* Khoi sach 1 cot: tieu de, hinh, noi dung (Xem them giu nguyen), binh luan, nut */
+  .book-intro-section .container-paco>img.pc-anh,.book-section-alt .container-paco>img.pc-anh{display:block!important;width:100%!important;height:auto!important;margin:14px 0 18px!important;border-radius:12px!important;box-shadow:0 10px 26px rgba(20,33,61,.12)}
+  .pc-cot-anh img.book-image{display:none!important}
+  .pc-cot-anh .paco-lb{margin-top:16px!important}
+  .paco-lb{background:#fff!important;border:1px solid var(--vien)!important;border-radius:12px!important;padding:12px 14px!important;box-sizing:border-box!important}
+  .paco-lb .lb-like{background:var(--dam)!important;border-color:var(--dam)!important;color:#fff!important;border-radius:999px!important}
+  .paco-lb .lb-send{background:transparent!important;color:var(--dam)!important;border:1px solid var(--dam)!important;border-radius:999px!important}
+  .paco-action-wrapper a.paco-btn-oval{border:1.5px solid var(--dam)!important;color:var(--dam)!important;background:#fff!important}
+  .paco-action-wrapper a.paco-btn-oval *{color:inherit!important}
+  .paco-action-wrapper a.paco-btn-oval:first-child{background:var(--dam)!important;color:#fff!important}
+  /* Chan trang gon */
+  .paco-footer{background:var(--dam)!important;border-top:3px solid var(--vang)!important}
+  .paco-footer:has(.footer-seo){border-top:0!important;padding-top:0!important;padding-bottom:12px!important}
+  .paco-stats-box{background:var(--dam)!important;border:0!important;border-top:1px solid rgba(255,255,255,.08)!important;border-bottom:1px solid rgba(255,255,255,.08)!important;margin:0!important;border-radius:0!important}
+  .footer-seo{padding-top:6px!important;border-top:0!important}
+  .footer-seo>p{margin:4px 0!important}
+  .footer-seo .footer-copyright{margin-top:8px!important;padding-top:8px!important}
+}
+/* TIEU DE KHONG TUT DONG (19:50): moi tieu de 1 dong, tu co chu theo be rong */
+@media (min-width:1024px){
+  body .wisdom-section .container-paco{grid-template-columns:340px 1fr!important}
+  body .section-label-author,body .section-label-articles,body .section-label-news,body .feedback-title,body .chu-tieu-de,body .book-title-main,body .footer-brand{white-space:nowrap!important}
+  body .section-label-wisdom{font-size:32px!important;white-space:normal!important}
+  body .pc-2cot .feedback-title{white-space:nowrap!important;font-size:24px!important}
+}
+@media (max-width:1023px){
+  .pcb-truot{height:76px!important}
+  .pc-banner-chu .pcb-khung{padding:72px 12px 84px!important}
+  .pcb-ten{white-space:nowrap!important;letter-spacing:.06em!important;font-size:min(26px,calc((100vw - 24px) / 20))!important}
+  .pcb-phu{white-space:nowrap!important;font-size:min(16px,calc((100vw - 24px) / 26))!important}
+  .book-title-main{white-space:nowrap!important;font-size:min(26px,calc((100vw - 30px) / 15.5))!important}
+  .book-title-sub{white-space:nowrap!important;font-size:min(20px,calc((100vw - 30px) / 23))!important}
+  .section-label-wisdom,.section-label-author,.section-label-articles,.section-label-news,.feedback-title,.chu-tieu-de{white-space:nowrap!important;font-size:min(20px,calc((100vw - 30px) / 19))!important}
+  .section-label{white-space:nowrap!important;font-size:min(13px,calc((100vw - 30px) / 28))!important}
+  .footer-brand{white-space:nowrap!important;font-size:min(22px,calc((100vw - 60px) / 15))!important;border-left-color:var(--vang)!important}
+}
+/* Dien thoai sua loi (19:55): bo dai xanh tren dau, logo du chu BOOKS, tieu de Tri thuc bot khoang trong */
+@media (max-width:1023px){
+  html,body{margin:0!important}
+  body>noscript{display:none!important}
+  html,body{background:#fff!important}
+  .paco-page-wrap{margin-top:0!important}
+  .header-fixed-container{top:0!important;height:56px!important}
+  .header-fixed-container a.paco-brand{width:79px!important;height:40px!important;margin:8px 0 0 15px!important;background-size:111px 111px!important;background-position:-16.3px -35.5px!important}
+  .wisdom-section .section-label-wisdom{margin-bottom:14px!important}
+  .wisdom-section{padding-top:24px!important}
+}
+/* Dien thoai can doi (20:00): logo giua thanh, khoang cach banner - Tri thuc */
+@media (max-width:1023px){
+  .header-fixed-container{background:transparent!important;border-bottom:0!important;backdrop-filter:none!important;box-shadow:none!important;display:flex!important;align-items:center!important;height:56px!important;padding:0 16px!important;box-sizing:border-box!important}
+  .header-fixed-container a.paco-brand{margin:0!important;flex:none!important}
+  .menu-paco{top:12px!important;right:16px!important}
+  .pc-banner-chu{margin-bottom:-40px!important}
+  .wisdom-section{padding-top:84px!important}
+  .wisdom-section .section-label-wisdom{margin-bottom:18px!important}
+  .wisdom-section .wisdom-description{margin-top:0!important}
+}
+/* Thanh ghim dien thoai: kinh mo (blur) giam dan tu tren xuong: 100% -> 1/3: 50% -> day: 30% (20:05) */
+@media (max-width:1023px){
+  .header-fixed-container{position:sticky!important;isolation:isolate}
+  .header-fixed-container::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:#f8fcff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 33%,rgba(0,0,0,.3) 100%);mask-image:linear-gradient(180deg,#000 0%,#000 33%,rgba(0,0,0,.3) 100%)}
+}
+/* Dien thoai: thanh ghim giam 15% (56->48px), logo nho lai (20:10) */
+@media (max-width:1023px){
+  .header-fixed-container{height:48px!important}
+  .header-fixed-container a.paco-brand{width:65px!important;height:33px!important;background-size:92px 92px!important;background-position:-13.5px -29.5px!important}
+  .menu-paco{top:10px!important}
+  .noidung-menu{top:48px!important}
+}
+/* DO TUONG PHAN (20:15): chu vang dam #7a5c2e (~6:1 tren nen trang/nga, dat WCAG AA); vang nhat #b08d57 chi dung cho gach, vien, trang tri */
+:root{--vang-chu:#7a5c2e}
+.section-label,.book-title-sub,.pcb-phu,.pc-banner-chu .pcb-phu,
+.paco-page-wrap .container-paco p a,.paco-page-wrap .container-paco p a:visited,
+body .paco-nav-item:hover{color:var(--vang-chu)!important}
+.paco-page-wrap .container-paco p a{border-bottom-color:rgba(122,92,46,.5)!important}
+.paco-action-wrapper a.paco-btn-oval:hover{background:var(--vang-chu)!important;border-color:var(--vang-chu)!important;color:#fff!important}
+/* Chu tren nen xanh dam: sang ro */
+.feedback-wrapper .slide-author{color:#d9b77a!important}
+.footer-seo,.footer-seo p,.footer-seo .hashtag-list,.footer-seo *{color:rgba(255,255,255,.72)!important}
+.footer-copyright{color:rgba(255,255,255,.85)!important}
+html body .paco-page-wrap .book-title-sub,html body .book-title-sub{color:var(--vang-chu)!important}
+html body .feedback-wrapper .slide-author,html body .paco-page-wrap .feedback-wrapper .slide-author{color:#d9b77a!important}
+html body .paco-art-desc{color:#5f6672!important}
+html body .chon-item span{color:#666!important}
+/* Khoang cach duoi luoi san pham truoc khoi sach (20:20) */
+@media (min-width:1024px){html body .paco-product-grid{margin-bottom:80px!important}}
+@media (max-width:1023px){html body .paco-product-grid{margin-bottom:48px!important}}
+/* Man hinh may tinh hep (1024-1280): ten sach tu co theo cot (20:35) */
+@media (min-width:1024px){html body .paco-page-wrap .book-title-main{font-size:min(40px,calc((var(--khung) - 56px) / 23.5))!important}}
+/* Sua tran ngang co san (20:45): 768px cot cam ket; 360px hang nut khoi sach */
+@media (max-width:1023px){
+  html body .paco-action-wrapper{flex-wrap:wrap!important;justify-content:center!important;row-gap:6px!important}
+  html body .paco-action-wrapper a.paco-btn-oval{min-width:0!important}
+}
+@media (min-width:601px) and (max-width:820px){
+  html body .paco-form-trust-wrap{flex-wrap:wrap!important}
+  html body .paco-trust-col{flex:1 1 100%!important;flex-direction:row!important;width:100%!important}
+  html body .paco-trust-col .paco-trust-item{flex:1 1 0!important}
+}
+/* Rieng trang bai viet (trang mau, 29/11/2026): khoi Tham khao sach / Bai viet lien quan / chan trang theo kho + tieu de dong bo */
+.ref-books-label,.related-articles-label{color:var(--dam,#14213d)!important;border-left:0!important;padding-left:0!important;text-shadow:none!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:1.5px!important;white-space:nowrap!important;display:block!important}
+.ref-books-label::after,.related-articles-label::after{content:'';display:block;width:56px;height:2px;background:#b08d57;margin:10px 0 0}
+@media (min-width:1024px){
+  html body .ref-books-section,html body .related-articles-section{padding-left:var(--le)!important;padding-right:var(--le)!important;box-sizing:border-box!important}
+  html body .paco-footer>.footer-flex{max-width:var(--khung)!important;margin-left:var(--le)!important;margin-right:auto!important;box-sizing:border-box!important}
+  .ref-books-label,.related-articles-label{font-size:24px!important;margin-bottom:24px!important}
+}
+@media (max-width:1023px){
+  .ref-books-label,.related-articles-label{font-size:min(20px,calc((100vw - 30px) / 17))!important;text-align:center!important}
+  .ref-books-label::after,.related-articles-label::after{margin:10px auto 0}
+}
+html body .paco-lb .lb-empty{color:#5f6672!important}
+html body .news-card-desc{color:#5f6672!important}
+/* Tieu de cac khoi rieng tung trang (section-label-*): dong bo mau trang chu (29/11/2026) */
+:where(.paco-page-wrap [class*="section-label-"]){color:#14213d!important;border-left:0!important;padding-left:0!important;text-shadow:none!important}
+:where(.paco-page-wrap [class*="section-label-"])::after{content:'';display:block;width:56px;height:2px;background:#b08d57;margin:12px 0 0}
+html body .bdt-nguon,html body .bdt-nguon time{color:#5f6672!important}
+html body .section-label{color:var(--vang-chu,#7a5c2e)!important}
+html body .book-description[style*="#008080"]{color:#0b5e5e!important}
+.book-intro-section .container-paco>img.book-image:not(.pc-anh),.book-section-alt .container-paco>img.book-image:not(.pc-anh){break-inside:avoid;display:block;width:100%!important;height:auto!important;margin:6px 0 24px!important;border-radius:14px!important;aspect-ratio:auto!important;object-fit:contain!important;position:static!important;grid-row:auto!important}
+/* Khoang dem sau banner cho trang con (khoi dau khong phai wisdom) (29/11 22:00) */
+.pc-sau-banner{display:block;height:150px}
+.pc-sau-banner + .wisdom-section{padding-top:100px!important}
+@media (max-width:1023px){.pc-sau-banner{height:40px}.pc-sau-banner + .wisdom-section{padding-top:44px!important}}
+</style>
+<style id="paco-trang-con">
+/* PACO trang con — giao dien dong bo trang chu (30/11/2026) */
+.pc-2cot{display:contents}
+@media (min-width:1024px){
+  :root{--khung:min(1084px,calc(100vw - 160px));--dam:#14213d;--vang:#b08d57;--vien:#ece4d6}
+  /* 1 kho noi dung duy nhat */
+  .pc-bai,section.pc-bai-sec,.pc-2cot,.paco-catalog-wrapper,.ban-doc-tim,
+  .container-paco,.container-paco-news,.feedback-wrapper,.mby-container,
+  .related-articles-section>*,.ref-books-section>*,.paco-social-section .social-grid{
+    max-width:var(--khung)!important;width:var(--khung)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
+  .pc-bai,section.pc-bai-sec,.container-paco,.container-paco-news,.mby-container,.ban-doc-tim{padding-left:0!important;padding-right:0!important}
+  .related-articles-section .news-grid-img,.ref-books-section .ref-books-list{width:100%!important;max-width:none!important}
+  /* bai viet chinh: 2 cot kieu trang bao nhu trang chu */
+  .pc-bai.pc-bai.pc-bai,section.pc-bai-sec.pc-bai-sec.pc-bai-sec{display:block!important;grid-template-columns:none!important;column-count:2;column-gap:56px;column-fill:balance}
+  .pc-bai.pc-bai.pc-bai>*{grid-area:auto!important;grid-column:auto!important;grid-row:auto!important;width:auto;max-width:100%}
+  section.pc-bai-sec>div:not(.paco-lb):not(.ban-doc-tim):not(.pc-bdt-anh){display:contents!important}
+  .pc-bai h1,.pc-bai h2,.pc-bai h3,.pc-bai .mby-heading{break-after:avoid;break-inside:avoid}
+  .pc-bai img,.pc-bai .mby-quote,.pc-bai ul,.pc-bai .author-image-wrapper,.pc-bai .mby-chapters,.pc-bai .mby-info{break-inside:avoid}
+  .pc-bai img{display:block!important;max-width:100%!important;width:100%!important;height:auto!important;object-fit:contain!important;border-radius:12px!important;margin:0 0 18px!important;box-shadow:0 10px 28px rgba(20,33,61,.10)}
+  .pc-bai .author-image-wrapper{width:100%!important;height:auto!important;margin:0 0 18px!important;border-radius:0!important;overflow:visible!important;box-shadow:none!important;background:none!important}
+  .pc-bai p,.pc-bai .wisdom-description,.pc-bai .wisdom-description p{text-align:justify}
+  .pc-bai .mby-actions,.pc-bai .paco-action-wrapper,.pc-bai>.paco-lb,section.pc-bai-sec .paco-lb{column-span:all}
+  .pc-bai .section-label-wisdom,.pc-bai .wisdom-subtitle{text-align:left!important;margin-top:0!important}
+  /* binh luan ngay duoi bai */
+  .paco-lb{width:auto!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important;column-span:all;break-inside:avoid;margin-top:24px!important;margin-bottom:8px!important;background:#fff!important;border:1px solid var(--vien)!important;border-radius:14px!important;padding:16px 20px!important;box-shadow:0 8px 24px rgba(20,33,61,.06)!important}
+  /* ghep cot: bai viet moi + cau hoi */
+  .pc-2cot{display:grid!important;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch;margin-top:48px!important;margin-bottom:48px!important}
+  .pc-2cot>*{width:auto!important;max-width:none!important;margin:0!important;background:#fff!important;border:1px solid var(--vien)!important;border-radius:14px!important;padding:24px 26px!important;box-shadow:0 8px 24px rgba(20,33,61,.06)!important;box-sizing:border-box!important}
+  .pc-2cot .container-paco-news{width:100%!important;max-width:none!important;padding:0!important;margin:0!important;box-shadow:none!important;border:0!important;background:none!important}
+  .pc-2cot .news-list-paco{display:block!important;columns:1!important;grid-template-columns:none!important}
+  .pc-faq h3{color:var(--dam)!important;border-left-color:var(--vang)!important;margin-top:0!important}
+  .pc-faq details{border-color:var(--vien)!important;background:#fffdf8}
+  .pc-faq summary{color:var(--dam)!important}
+  .paco-catalog-wrapper{display:flex!important;gap:28px!important;justify-content:space-between!important}
+  .paco-catalog-wrapper>.paco-catalog-item{flex:1 1 0!important;width:auto!important;max-width:none!important;margin:0!important}
+  .ban-doc-tim>*{max-width:none!important;padding-left:0!important;padding-right:0!important}
+  /* mau dong bo trang chu: xanh dam + vang */
+  .pc-bai h2,.pc-bai .mby-heading{color:var(--dam)!important;border-left-color:var(--vang)!important}
+  .pc-bai .mby-label,.pc-bai .mby-tag,.pc-bai .mby-subtitle,.pc-bai .mby-sub{color:var(--vang)!important}
+  .pc-bai .mby-title{color:var(--dam)!important}
+  .pc-bai .mby-chapters li{border-color:var(--vien)!important;color:var(--dam)!important;background:#fffdf8!important}
+  .pc-bai .mby-quote{background:#fffaf0!important;color:var(--dam)!important;border-color:var(--vang)!important}
+  .mby-actions a,.pc-bai .mby-actions a{border-color:var(--dam)!important;color:var(--dam)!important;border-radius:999px!important}
+  .mby-actions a:hover{background:var(--dam)!important;color:#fff!important}
+  .pc-bai [style*="#004a99"]{color:var(--dam)!important;border-color:var(--vang)!important}
+  section.pc-bai-sec h1{font-size:30px!important;letter-spacing:2px!important;color:var(--dam)!important;margin:0 0 6px!important;line-height:1.25!important}
+  section.pc-bai-sec h3{font-size:20px!important;font-style:italic!important;font-weight:500!important;color:var(--vang)!important;margin:0 0 16px!important}
+  .pc-bai .ban-doc-tim{width:auto!important;max-width:100%!important;column-span:all;margin:24px 0 0!important}
+  /* trang khong co .paco-page-wrap: font + khoang cach dau trang nhu trang chu */
+  body .paco-bottom-nav .paco-nav-item,body .pcb-phu,body .pcb-ten{font-family:'Times New Roman',Times,serif!important}
+  body .paco-bottom-nav .paco-nav-item:not(:last-child){font-size:15px!important}
+  body .pcb-phu{margin-top:12px!important;line-height:1.75!important}
+  /* binh luan: nam trong cot, ngay duoi dong ky ten, rong bang cot noi dung */
+  .pc-bai .paco-lb,section.pc-bai-sec .paco-lb,.pc-bai>.paco-lb{column-span:none!important;width:100%!important;margin-top:20px!important}
+  .pc-bai .mby-actions{column-span:none!important;display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important}
+  .pc-bai .mby-actions a{margin:0!important;text-align:center}
+  .pc-2cot .news-view-all,.pc-2cot .news-view-all *,.pc-2cot a.news-view-all:visited{color:#fff!important;text-decoration:none!important}
+  .container-paco>.paco-lb,.mby-container>.paco-lb{column-span:none!important;width:100%!important}
+}
+/* Chu banner lon hon, giu 1 dong (30/11 09:05) */
+@media (min-width:1024px){
+  body .pc-banner-chu .pcb-ten{font-size:min(52px,calc((var(--khung) - 90px) / 19.3))!important;white-space:nowrap!important}
+  body .pc-banner-chu .pcb-phu{font-size:23px!important}
+  body .pc-banner-chu .pcb-truot{height:124px!important}
+  body .pc-banner-chu .pcb-ten{line-height:1.25!important}
+}
+@media (max-width:1023px){
+  body .pc-banner-chu .pcb-ten{font-size:min(34px,calc((100vw - 30px) / 15.9))!important;white-space:nowrap!important}
+  body .pc-banner-chu .pcb-phu{font-size:min(19px,calc((100vw - 30px) / 20))!important;white-space:nowrap!important}
+}
+/* chan trang: dong tu khoa/hashtag nam duoi cung */
+/* Hinh bia sach trong bai: dung kho hinh (khong cat tron, khong tran cot) - 30/11 09:50 */
+.author-image-wrapper:has(.author-circle-img){width:100%!important;max-width:100%!important;height:auto!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;overflow:visible!important}
+.author-circle-img{display:block!important;padding:0!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:12px!important;border:0!important;margin:0 0 18px!important;box-shadow:0 10px 28px rgba(20,33,61,.10)!important}
+/* Tieu de chinh -> tieu de phu -> dau gach cach dieu (30/11 09:55) */
+.pc-co-phu::after{display:none!important}
+.pc-phu,section.pc-bai-sec h1+h3,.mby-section .mby-sub{display:block!important}
+.pc-phu::after,section.pc-bai-sec h1+h3::after,.mby-section .mby-sub::after{content:'';display:block;width:56px;height:2px;background:#b08d57;margin:12px auto 0;border-radius:2px}
+@media (min-width:1024px){
+  .pc-phu::after,section.pc-bai-sec h1+h3::after{margin:12px 0 0}
+  .mby-section .mby-sub::after{margin:12px auto 0}
+}
+@media (max-width:1023px){
+  section.pc-bai-sec h1+h3::after,.book-description.pc-phu::after{margin:12px 0 0}
+}
+/* Gioi thieu tac gia (gioithieu): may tinh 2 cot - hinh trai, chu phai (30/11 11:25) */
+@media (min-width:1024px){
+  .about-author-section .container-paco.container-paco{display:grid!important;grid-template-columns:320px 1fr;column-gap:64px;align-items:center;column-count:auto!important}
+  .about-author-section .container-paco>.author-img-wrapper{grid-column:1!important;grid-row:1/span 2!important;width:320px!important;height:320px!important;max-width:none!important;margin:0!important;align-self:center}
+  .about-author-section .container-paco>.author-img-wrapper img{width:100%!important;height:100%!important;object-fit:cover!important}
+  .about-author-section .container-paco>.section-label-author.section-label-author{grid-column:2!important;text-align:left!important;margin:0 0 20px!important;align-self:end}
+  .about-author-section .container-paco>.section-label-author.section-label-author::after{margin:12px 0 0!important}
+  .about-author-section .container-paco>.author-description{grid-column:2!important;text-align:justify!important;margin:0!important;align-self:start}
+}
+/* Khoi Ban doc hay tim kiem: chu cach vien the deu 2 ben (30/11 11:30) */
+@media (min-width:1024px){
+  section.ban-doc-tim.ban-doc-tim{padding:20px 28px 10px!important;box-sizing:border-box!important}
+  section.ban-doc-tim.ban-doc-tim>*{padding-left:0!important;padding-right:0!important}
+}
+/* Ban doc hay tim kiem + anh sach cuoi bai: 2 cot can doi (30/11 11:40) */
+@media (min-width:1024px){
+  .pc-bai .pc-bdt-anh{column-span:all;display:grid!important;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:28px}
+  .pc-bai .pc-bdt-anh>img{order:-1;margin:0!important;width:100%!important;height:auto!important}
+  .pc-bai .pc-bdt-anh>.ban-doc-tim{margin:0!important;width:auto!important}
+}
+/* Khoi Ban doc hay tim kiem nam trong div boc rieng: dung khung 1084, khong lech phai (30/11 11:45) */
+@media (min-width:1024px){
+  div:has(> section.ban-doc-tim):not(.pc-bdt-anh):not(.paco-page-wrap){max-width:var(--khung)!important;width:var(--khung)!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box!important}
+  div:has(> section.ban-doc-tim):not(.pc-bdt-anh):not(.paco-page-wrap)>section.ban-doc-tim{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
+}
+/* thi-tham: dau bai 2 cot (tieu de + chu trai, hinh phai); trich doan 2 cot (30/11 11:40) */
+@media (min-width:1024px){
+  .pc-bai.pc-bai.pc-bai.pc-bai-luoi{column-count:auto!important;display:grid!important;grid-template-columns:1fr 1fr!important;column-gap:56px;row-gap:0;align-items:start}
+  .pc-bai.pc-bai.pc-bai.pc-bai-luoi>h1,.pc-bai.pc-bai.pc-bai.pc-bai-luoi>h2,.pc-bai.pc-bai.pc-bai.pc-bai-luoi>.pc-mo-dau{grid-column:1!important}
+  .pc-bai.pc-bai.pc-bai.pc-bai-luoi>img{grid-column:2!important;grid-row:1/span 3!important;align-self:center;margin:0!important}
+  .pc-bai.pc-bai.pc-bai.pc-bai-luoi>.pc-trich,.pc-bai.pc-bai.pc-bai.pc-bai-luoi>.paco-lb{grid-column:1/-1!important}
+  .pc-bai-luoi .pc-trich .quote-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:24px!important;margin:32px 0!important;column-count:auto!important}
+  .pc-bai-luoi .pc-trich .quote-card{margin:0!important;width:auto!important;break-inside:avoid}
+  .pc-bai-luoi .pc-trich .quote-text{text-align:left!important}
+}
+/* Khoi video: cung khung 1084 o moi trang (ke ca trang khong co .paco-page-wrap) */
+@media (min-width:1024px){
+  body section[style*='max-width: 800px']:has(iframe),.paco-page-wrap.paco-page-wrap section[style*='max-width: 800px']:has(iframe){max-width:var(--khung)!important;width:var(--khung)!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box!important}
+}
+
+/* Khoang cach banner -> tieu de bai (30/11 13:40, Ong Paco: qua gan) */
+.pc-sau-banner + section.pc-bai{padding-top:80px!important}
+@media (max-width:1023px){.pc-sau-banner + section.pc-bai{padding-top:56px!important}}
+
+/* Khung + banner + thanh dau trang tinh theo be rong KHONG gom thanh cuon (30/11 15:20, Ong Paco: banner lech khung bai tren may co thanh cuon) */
+@media (min-width:1024px){
+  :root{--le:max(20px,calc((100% - var(--khung))/2))!important}
+  .header-fixed-container{padding:0 max(20px,calc((100% - var(--khung))/2))!important}
+  .menu-paco,.noidung-menu{right:max(20px,calc((100% - var(--khung))/2))!important}
+  .paco-bottom-nav{right:max(64px,calc((100% - var(--khung))/2 + 44px))!important}
+}
+
+</style>
 </head>
 
 
@@ -774,96 +1363,16 @@ body {
 
 
 
-<!-- BANNER 3 CUON SACH - Em ECO 2026-11-14 -->
-<section class="pb-view" aria-label="Sách PACOBOOKS">
-  <div class="pb-row">
-    <div class="pb-side pb-left" id="pbL"><img alt="" width="144" height="810"><img alt="" width="144" height="810"></div>
-    <div class="pb-main" id="pbM">
-      <img id="pbCur" src="banner-mien-binh-yen.webp" alt="Sách Miền Bình Yên - Tác giả Thiện Nhân" width="1080" height="810" fetchpriority="high">
-      <img id="pbNew" class="pb-wipe" alt="" width="1080" height="810" style="clip-path: inset(0 0 0 100%)">
-      <div class="pb-line" id="pbLine"></div>
+<!-- BANNER CHU (Em ECO 29/11/2026) - may tinh + dien thoai, nen may + may bay -->
+<section class="pc-banner-chu" aria-label="Sách của tác giả Thiện Nhân">
+  <div class="pcb-khung">
+    <div class="pcb-truot">
+      <div class="pcb-slide"><p class="pcb-ten">Đường Đến Bình Yên</p><p class="pcb-phu">Đích đến của mọi cuộc hành trình</p></div>
+      <div class="pcb-slide"><p class="pcb-ten">Lời Thì Thầm Từ Cuộc Đời</p><p class="pcb-phu">Những bài học dịu dàng giữa bộn bề cuộc sống</p></div>
+      <div class="pcb-slide"><p class="pcb-ten">Miền Bình Yên</p><p class="pcb-phu">Vùng an yên giữa bão giông cuộc đời</p></div>
     </div>
-    <div class="pb-side pb-right" id="pbR"><img alt="" width="144" height="810"><img alt="" width="144" height="810"></div>
   </div>
 </section>
-<style>
-  /* Bố cục: hình chính giữa (900px máy tính), 2 bên lộ mép hình trước/sau */
-  .pb-view { --w: 720px; --peek: 90px; position: relative; overflow: hidden; margin: 0 auto;
-    /* Gọn trong khung nội dung 900px như bản điện thoại: hình chính 80%, mỗi dải 10% */
-    width: calc(var(--w) + 2 * var(--peek)); max-width: 100%; }
-  .pb-row { display: flex; gap: 1px; justify-content: center; }
-  .pb-side, .pb-main { position: relative; overflow: hidden; aspect-ratio: auto; }
-  .pb-main { flex: 0 0 var(--w); width: var(--w); height: calc(var(--w) * .75); }
-  .pb-side { flex: 0 0 var(--peek); width: var(--peek); height: calc(var(--w) * .75); cursor: pointer; }
-  /* Dải 2 bên: ảnh dải nhỏ (~30KB) cắt giữa bìa sách, hiện mờ dần khi tải xong */
-  .pb-side { background: #efe9df; }
-  .pb-side img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 2s ease; }
-  .pb-side img.ok { opacity: 1; }
-  .pb-main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .pb-side img, .pb-main img { background: #f6f3ee; }
-  /* Lớp hình mới: mở dần bằng đường kẻ chạy ngang, hình đứng yên */
-  .pb-wipe { z-index: 2; transition: clip-path 1.2s cubic-bezier(.45,.05,.25,1); }
-  .pb-line { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.9); z-index: 3; opacity: 0;
-    transition: left 1.2s cubic-bezier(.45,.05,.25,1), opacity .2s; }
-  @media (max-width: 768px) {
-    .pb-view { --w: 80vw; --peek: 10vw; width: 100%; }
-  }
-</style>
-<script>
-(function(){
-  var IMG=[
-    {s:'banner-mien-binh-yen.webp', a:'Sách Miền Bình Yên - Tác giả Thiện Nhân'},
-    {s:'banner-duong-den-binh-yen.webp', a:'Sách Đường Đến Bình Yên - Tác giả Thiện Nhân'},
-    {s:'banner-loi-thi-tham-tu-cuoc-doi.webp', a:'Sách Lời Thì Thầm Từ Cuộc Đời - Tác giả Thiện Nhân'}
-  ];
-  var N=IMG.length, c=0, busy=false, ready=false, t;
-  var L=document.querySelectorAll('#pbL img'), R=document.querySelectorAll('#pbR img'),
-      cur=document.getElementById('pbCur'), nw=document.getElementById('pbNew'), line=document.getElementById('pbLine');
-  function m(k){ return IMG[((k%N)+N)%N]; }
-  function strip(k){ return m(k).s.replace('.webp','-dai.webp'); }
-  /* Dải 2 bên đổi hình bằng mờ chồng (crossfade) cùng lúc với đường kẻ chạy */
-  function swap(pair, src){
-    var on=pair[0].classList.contains('ok')?pair[0]:pair[1], off=on===pair[0]?pair[1]:pair[0];
-    if(on.getAttribute('src')===src) return;
-    off.onload=function(){ off.classList.add('ok'); on.classList.remove('ok'); };
-    off.src=src;
-  }
-  function sides(k){ swap(L,strip(k-1)); swap(R,strip(k+1)); }
-
-  /* d: đổi sang cuốn trước/sau; w: hướng đường kẻ (1 = phải sang trái, -1 = trái sang phải) */
-  function go(d,w){ if(busy||!ready) return; busy=true; w=w||d;
-    var n=c+d, im=m(n);
-    nw.style.transition='none'; line.style.transition='none';
-    nw.src=im.s; nw.alt=im.a;
-    // d>0: đường kẻ chạy từ phải sang trái; d<0: từ trái sang phải
-    nw.style.clipPath = w>0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
-    line.style.left = w>0 ? '100%' : '0';
-    void nw.offsetWidth;
-    nw.style.transition=''; line.style.transition='';
-    line.style.opacity='1'; sides(n);
-    nw.style.clipPath='inset(0 0 0 0)';
-    line.style.left = w>0 ? '0' : '100%';
-    setTimeout(function(){
-      cur.src=im.s; cur.alt=im.a; c=n;
-      line.style.opacity='0';
-      setTimeout(function(){ nw.style.transition='none'; nw.style.clipPath='inset(0 0 0 100%)'; busy=false; },60);
-    },1250);
-    timer();
-  }
-  /* Kéo qua kéo lại mỗi bên 1 lần: lần này kéo sang trái, lần sau kéo sang phải; sách đổi lần lượt cả 3 cuốn */
-  var w=1;
-  function timer(){ clearTimeout(t); t=setTimeout(function(){ go(1,w); w=-w; },4000); }
-  document.getElementById('pbR').addEventListener('click',function(){ go(1); });
-  document.getElementById('pbL').addEventListener('click',function(){ go(-1); });
-
-  sides(c); /* 2 dải nhỏ tải ngay */
-  window.addEventListener('load', function(){
-    /* Trang tải xong: tải ngầm 2 hình lớn khi trình duyệt rảnh, hình chính không bị ảnh hưởng */
-    var idle=window.requestIdleCallback||function(f){ return setTimeout(f,300); };
-    idle(function(){ IMG.forEach(function(x){ var i=new Image(); i.decoding='async'; i.src=x.s; }); ready=true; timer(); });
-  });
-})();
-</script>
 
 
 
@@ -915,7 +1424,8 @@ body {
      ⚠️ XÓA TOÀN BỘ SECTION NÀY VÀ THAY BẰNG BÀI VIẾT THẬT
      KHÔNG thêm bài viết bên trên hay bên dưới — thay thế trực tiếp vào đây
      ================================================================ -->
-<section style="max-width:900px;margin:0 auto;padding:0;font-family:'Times New Roman',Times,serif;">
+<div class="pc-sau-banner" aria-hidden="true"></div>
+<section class="pc-bai pc-bai-sec" style="max-width:900px;margin:0 auto;padding:0;font-family:'Times New Roman',Times,serif;">
     <div style="padding:0 20px;">
 
     <h1 style="font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:2px;color:#004a99;margin-bottom:8px;margin-top:0.83em;">ĐÔI VAI CHA GÁNH CẢ MỘT ĐỜI</h1>
@@ -935,8 +1445,16 @@ body {
     <p style="text-align:right;font-style:italic;font-weight:bold;margin-top:30px;color:#004a99;">
         <a href="https://duongdenbinhyen.com/tac-gia-thien-nhan-chua-lanh-tam-hon.html" style="color:#004a99;text-decoration:none;">Tác giả Thiện Nhân</a>
     </p>
-    <div class="paco-lb"></div>
+    
 <!-- KHỐI: BẠN ĐỌC HAY TÌM KIẾM (20-TOI-UU-SEO/KE-HOACH-TOI-UU-TU-KHOA) -->
+<div class="paco-lb"></div>
+    </div>
+<div class="pc-bdt-anh">
+    <img src="doi-vai-cha-ganh-ca-mot-doi-lang-le.jpg"
+         alt="Đôi Vai Cha Gánh Cả Một Đời — Tác giả Thiện Nhân"
+         width="1200" height="630"
+         style="width:100%;height:auto;display:block;margin-top:20px;"
+         loading="lazy">
 <section class="ban-doc-tim" aria-label="Bạn đọc hay tìm kiếm" style="margin:24px 0 8px;padding:14px 18px 4px;border:1px solid #d6e4f5;border-top:3px solid #004a99;border-radius:8px;background:#fff;text-align:left">
     <h2 style="font-size:17px;font-weight:700;color:#004a99;margin:0 0 2px">Bạn đọc hay tìm kiếm</h2>
     <p class="bdt-nguon" style="font-size:12.5px;color:#777;margin:0 0 6px">Câu hỏi bạn đọc tìm trên Google, trả lời ngắn · Cập nhật: <time datetime="2026-11-23">23/11/2026</time></p>
@@ -944,17 +1462,18 @@ body {
       <li style="padding:12px 0;border-top:1px solid #e3ebf5"><div style="display:flex;align-items:center;gap:10px;margin:0 0 6px"><time datetime="2026-11-23" style="flex:0 0 auto;font-size:12px;font-weight:700;color:#004a99;background:#eaf2fc;border-radius:6px;padding:3px 8px">23/11/2026</time><span aria-hidden="true" style="flex:0 0 auto;width:2px;height:18px;background:#b9cde6;border-radius:1px"></span><h3 style="font-size:15.5px;font-weight:700;color:#1a1a1a;margin:0;line-height:1.4">Nói chuyện với cha thế nào khi cha ít khi kể mình mệt?</h3></div><p style="margin:0;font-size:14.5px;color:#444;line-height:1.6;text-align:justify">Hỏi chuyện nhỏ, cụ thể, thay vì hỏi cha có mệt không, vì câu trả lời gần như luôn là không sao. Cái lưng hôm qua còn đau không, chiếc xe dạo này nổ máy có êm không, cây ổi ngoài vườn ra trái chưa. Ngồi làm chung một việc, sửa cái quạt, phơi giúp tấm lưới, cha dễ kể hơn khi tay đang bận. Ở xa thì gọi vào một giờ cố định mỗi tuần, cha sẽ quen chờ. <a href="https://duongdenbinhyen.com/cha-im-lang-nhung-yeu-thuong-khong-bao-gio-thieu.html" style="color:#0055aa;font-weight:600;white-space:nowrap">Cha im lặng nhưng yêu thương →</a></p></li>
     </ul>
 </section>
-    </div>
-
-    <img src="doi-vai-cha-ganh-ca-mot-doi-lang-le.jpg"
-         alt="Đôi Vai Cha Gánh Cả Một Đời — Tác giả Thiện Nhân"
-         width="1200" height="630"
-         style="width:100%;height:auto;display:block;margin-top:20px;"
-         loading="lazy">
+</div>
 </section>
 <!-- ================================================================ -->
 <!-- FAQ-HIEN-THI-DA-THEM -->
-<div style="max-width:900px;margin:40px auto 20px;padding:0 20px;font-family:inherit">
+
+<div class="pc-2cot pc-tin-hoi"><section class="paco-news-section">
+    <div class="container-paco-news">
+        <span class="section-label-news">BÀI VIẾT MỚI</span>
+        <p class="section-sub-news">Góc nhìn mới — tri thức chắt lọc từ hành trình thực chứng</p>
+        <a href="https://duongdenbinhyen.com/bai-viet-moi.html" class="news-view-all">XEM TẤT CẢ BÀI VIẾT →</a>
+    </div>
+</section><div class="pc-faq" style="max-width:900px;margin:40px auto 20px;padding:0 20px;font-family:inherit">
   <h3 style="font-size:16px;font-weight:700;color:#004a99;border-left:4px solid #004a99;padding-left:12px;margin-bottom:20px">❓ Câu hỏi thường gặp</h3>
   <details style="border:1px solid #e0e0e0;border-radius:8px;margin-bottom:10px;padding:14px 18px">
     <summary style="font-weight:600;cursor:pointer;color:#222">Tác giả Thiện Nhân có góc nhìn gì về đôi vai cha gánh cả một đời?</summary>
@@ -968,14 +1487,7 @@ body {
     <summary style="font-weight:600;cursor:pointer;color:#222">Làm sao thể hiện lòng biết ơn với cha?</summary>
     <p style="margin-top:12px;color:#444;line-height:1.7">Hiểu được gánh nặng của cha là bước đầu để biết ơn và yêu thương cha nhiều hơn. Những cuốn sách tản văn của Tác giả Thiện Nhân tại PACOBOOKS giúp bạn nhìn cha với đôi mắt cảm thông và trân trọng hơn.</p>
   </details>
-</div>
-<section class="paco-news-section">
-    <div class="container-paco-news">
-        <span class="section-label-news">BÀI VIẾT MỚI</span>
-        <p class="section-sub-news">Góc nhìn mới — tri thức chắt lọc từ hành trình thực chứng</p>
-        <a href="https://duongdenbinhyen.com/bai-viet-moi.html" class="news-view-all">XEM TẤT CẢ BÀI VIẾT →</a>
-    </div>
-</section>
+</div></div>
 
 
 
@@ -1118,6 +1630,9 @@ body {
 <footer class="paco-footer" style="padding-top: 0;">
     <div class="footer-container">
         <div class="footer-seo" style="border-top: 1px solid #3e4f5f; margin-top: 0; padding-top: 20px; text-align: justify; font-size: 13px;">
+<div class="footer-copyright" style="text-align: center; margin: 0 0 16px; font-size: 16px;">
+                © 2025 Đường Đến Bình Yên. All rights reserved.
+            </div>
 
             <!-- ================================================
                  THAY TU KHOA THEO TEN TRANG & BAI VIET
@@ -1129,9 +1644,7 @@ body {
             </p>
             <!-- ================================================ -->
 
-            <div class="footer-copyright" style="text-align: center; margin-top: 20px; border-top: 1px solid #3e4f5f; padding-top: 15px; font-size: 16px;">
-                © 2025 Đường Đến Bình Yên. All rights reserved.
-            </div>
+            
         </div>
     </div>
 </footer>
@@ -1150,16 +1663,16 @@ body {
 
 <div class="paco-fixed-menu">
     <a href="https://duongdenbinhyen.com/" class="paco-icon-item">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#008080"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#008080"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path></svg>
     </a>
     <a href="https://www.facebook.com/duongdenbinhyen" target="_blank" class="paco-icon-item">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg>
     </a>
     <a href="https://zalo.me/0933223301" target="_blank" class="paco-icon-item">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 50 50"><circle cx="25" cy="25" r="25" fill="#0068ff"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="16" font-weight="bold" font-family="Arial">Zalo</text></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 50 50"><circle cx="25" cy="25" r="25" fill="#0068ff"></circle><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="16" font-weight="bold" font-family="Arial">Zalo</text></svg>
     </a>
     <a href="https://duongdenbinhyen.com/#ebook" class="paco-icon-item" aria-label="Xem Ebook">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="#004a99"><path d="M3.18 23.76c.3.17.64.24.99.2l12.6-11.96-2.87-2.87L3.18 23.76zM.68 1.23C.26 1.67 0 2.35 0 3.23v17.54c0 .88.26 1.56.68 2l.11.1 9.83-9.83v-.23L.79 3.13l-.11.1zM20.55 10.3L17.3 8.45l-3.17 3.17 3.17 3.17 3.27-1.86c.93-.53.93-1.39 0-1.93v.3zM4.17.24l12.6 11.96-2.87 2.87L3.18.44C3.53.4 3.87.47 4.17.24z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="#004a99"><path d="M3.18 23.76c.3.17.64.24.99.2l12.6-11.96-2.87-2.87L3.18 23.76zM.68 1.23C.26 1.67 0 2.35 0 3.23v17.54c0 .88.26 1.56.68 2l.11.1 9.83-9.83v-.23L.79 3.13l-.11.1zM20.55 10.3L17.3 8.45l-3.17 3.17 3.17 3.17 3.27-1.86c.93-.53.93-1.39 0-1.93v.3zM4.17.24l12.6 11.96-2.87 2.87L3.18.44C3.53.4 3.87.47 4.17.24z"></path></svg>
     </a>
 </div>
 
