@@ -546,7 +546,7 @@ html body .book-description[style*="#008080"]{color:#0b5e5e!important}
   /* bai viet chinh: 2 cot kieu trang bao nhu trang chu */
   .pc-bai.pc-bai.pc-bai,section.pc-bai-sec.pc-bai-sec.pc-bai-sec{display:block!important;grid-template-columns:none!important;column-count:2;column-gap:56px;column-fill:balance}
   .pc-bai.pc-bai.pc-bai>*{grid-area:auto!important;grid-column:auto!important;grid-row:auto!important;width:auto;max-width:100%}
-  section.pc-bai-sec>div:not(.paco-lb):not(.ban-doc-tim){display:contents!important}
+  section.pc-bai-sec>div:not(.paco-lb):not(.ban-doc-tim):not(.pc-bdt-anh){display:contents!important}
   .pc-bai h1,.pc-bai h2,.pc-bai h3,.pc-bai .mby-heading{break-after:avoid;break-inside:avoid}
   .pc-bai img,.pc-bai .mby-quote,.pc-bai ul,.pc-bai .author-image-wrapper,.pc-bai .mby-chapters,.pc-bai .mby-info{break-inside:avoid}
   .pc-bai img{display:block!important;max-width:100%!important;width:100%!important;height:auto!important;object-fit:contain!important;border-radius:12px!important;margin:0 0 18px!important;box-shadow:0 10px 28px rgba(20,33,61,.10)}
@@ -615,6 +615,45 @@ html body .book-description[style*="#008080"]{color:#0b5e5e!important}
 }
 @media (max-width:1023px){
   section.pc-bai-sec h1+h3::after,.book-description.pc-phu::after{margin:12px 0 0}
+}
+/* Gioi thieu tac gia (gioithieu): may tinh 2 cot - hinh trai, chu phai (30/11 11:25) */
+@media (min-width:1024px){
+  .about-author-section .container-paco.container-paco{display:grid!important;grid-template-columns:320px 1fr;column-gap:64px;align-items:center;column-count:auto!important}
+  .about-author-section .container-paco>.author-img-wrapper{grid-column:1!important;grid-row:1/span 2!important;width:320px!important;height:320px!important;max-width:none!important;margin:0!important;align-self:center}
+  .about-author-section .container-paco>.author-img-wrapper img{width:100%!important;height:100%!important;object-fit:cover!important}
+  .about-author-section .container-paco>.section-label-author.section-label-author{grid-column:2!important;text-align:left!important;margin:0 0 20px!important;align-self:end}
+  .about-author-section .container-paco>.section-label-author.section-label-author::after{margin:12px 0 0!important}
+  .about-author-section .container-paco>.author-description{grid-column:2!important;text-align:justify!important;margin:0!important;align-self:start}
+}
+/* Khoi Ban doc hay tim kiem: chu cach vien the deu 2 ben (30/11 11:30) */
+@media (min-width:1024px){
+  section.ban-doc-tim.ban-doc-tim{padding:20px 28px 10px!important;box-sizing:border-box!important}
+  section.ban-doc-tim.ban-doc-tim>*{padding-left:0!important;padding-right:0!important}
+}
+/* Ban doc hay tim kiem + anh sach cuoi bai: 2 cot can doi (30/11 11:40) */
+@media (min-width:1024px){
+  .pc-bai .pc-bdt-anh{column-span:all;display:grid!important;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:28px}
+  .pc-bai .pc-bdt-anh>img{order:-1;margin:0!important;width:100%!important;height:auto!important}
+  .pc-bai .pc-bdt-anh>.ban-doc-tim{margin:0!important;width:auto!important}
+}
+/* Khoi Ban doc hay tim kiem nam trong div boc rieng: dung khung 1084, khong lech phai (30/11 11:45) */
+@media (min-width:1024px){
+  div:has(> section.ban-doc-tim):not(.pc-bdt-anh):not(.paco-page-wrap){max-width:var(--khung)!important;width:var(--khung)!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box!important}
+  div:has(> section.ban-doc-tim):not(.pc-bdt-anh):not(.paco-page-wrap)>section.ban-doc-tim{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
+}
+/* thi-tham: dau bai 2 cot (tieu de + chu trai, hinh phai); trich doan 2 cot (30/11 11:40) */
+@media (min-width:1024px){
+  .pc-bai.pc-bai.pc-bai.pc-bai-luoi{column-count:auto!important;display:grid!important;grid-template-columns:1fr 1fr!important;column-gap:56px;row-gap:0;align-items:start}
+  .pc-bai.pc-bai.pc-bai.pc-bai-luoi>h1,.pc-bai.pc-bai.pc-bai.pc-bai-luoi>h2,.pc-bai.pc-bai.pc-bai.pc-bai-luoi>.pc-mo-dau{grid-column:1!important}
+  .pc-bai.pc-bai.pc-bai.pc-bai-luoi>img{grid-column:2!important;grid-row:1/span 3!important;align-self:center;margin:0!important}
+  .pc-bai.pc-bai.pc-bai.pc-bai-luoi>.pc-trich,.pc-bai.pc-bai.pc-bai.pc-bai-luoi>.paco-lb{grid-column:1/-1!important}
+  .pc-bai-luoi .pc-trich .quote-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:24px!important;margin:32px 0!important;column-count:auto!important}
+  .pc-bai-luoi .pc-trich .quote-card{margin:0!important;width:auto!important;break-inside:avoid}
+  .pc-bai-luoi .pc-trich .quote-text{text-align:left!important}
+}
+/* Khoi video: cung khung 1084 o moi trang (ke ca trang khong co .paco-page-wrap) */
+@media (min-width:1024px){
+  body section[style*='max-width: 800px']:has(iframe){max-width:var(--khung)!important;width:var(--khung)!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box!important}
 }
 
 </style>
