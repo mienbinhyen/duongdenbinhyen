@@ -1301,6 +1301,18 @@ html body .book-description[style*="#008080"]{color:#0b5e5e!important}
   .pc-2cot .news-view-all,.pc-2cot .news-view-all *,.pc-2cot a.news-view-all:visited{color:#fff!important;text-decoration:none!important}
   .container-paco>.paco-lb,.mby-container>.paco-lb{column-span:none!important;width:100%!important}
 }
+/* Chu banner lon hon, giu 1 dong (30/11 09:05) */
+@media (min-width:1024px){
+  body .pc-banner-chu .pcb-ten{font-size:min(52px,calc((var(--khung) - 90px) / 19.3))!important;white-space:nowrap!important}
+  body .pc-banner-chu .pcb-phu{font-size:23px!important}
+  body .pc-banner-chu .pcb-truot{height:124px!important}
+  body .pc-banner-chu .pcb-ten{line-height:1.25!important}
+}
+@media (max-width:1023px){
+  body .pc-banner-chu .pcb-ten{font-size:min(34px,calc((100vw - 30px) / 15.9))!important;white-space:nowrap!important}
+  body .pc-banner-chu .pcb-phu{font-size:min(19px,calc((100vw - 30px) / 20))!important;white-space:nowrap!important}
+}
+/* chan trang: dong tu khoa/hashtag nam duoi cung */
 
 </style>
 </head>
@@ -1679,6 +1691,9 @@ html body .book-description[style*="#008080"]{color:#0b5e5e!important}
 <footer class="paco-footer" style="padding-top: 0;">
     <div class="footer-container">
         <div class="footer-seo" style="border-top: 1px solid #3e4f5f; margin-top: 0; padding-top: 20px; text-align: justify; font-size: 13px;">
+<div class="footer-copyright" style="text-align: center; margin: 0 0 16px; font-size: 16px;">
+                © 2025 Đường Đến Bình Yên. All rights reserved.
+            </div>
 
             <!-- ================================================
                  THAY TU KHOA THEO TEN TRANG & BAI VIET
@@ -1690,9 +1705,7 @@ html body .book-description[style*="#008080"]{color:#0b5e5e!important}
             </p>
             <!-- ================================================ -->
 
-            <div class="footer-copyright" style="text-align: center; margin-top: 20px; border-top: 1px solid #3e4f5f; padding-top: 15px; font-size: 16px;">
-                © 2025 Đường Đến Bình Yên. All rights reserved.
-            </div>
+            
         </div>
     </div>
 </footer>
