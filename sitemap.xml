@@ -657,28 +657,28 @@
 <!-- Trang 87: cach-de-khong-cam-thay-co-don.html -->
 <url>
   <loc>https://duongdenbinhyen.com/cach-de-khong-cam-thay-co-don.html</loc>
-  <lastmod>2026-07-19</lastmod>
+  <lastmod>2026-11-30</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 88: thanh-cong-roi-ma-van-khong-hanh-phuc.html -->
 <url>
   <loc>https://duongdenbinhyen.com/thanh-cong-roi-ma-van-khong-hanh-phuc.html</loc>
-  <lastmod>2026-07-19</lastmod>
+  <lastmod>2026-11-30</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 89: sach-tam-ly-hay-nhat-2.html -->
 <url>
   <loc>https://duongdenbinhyen.com/sach-tam-ly-hay-nhat-2.html</loc>
-  <lastmod>2026-07-19</lastmod>
+  <lastmod>2026-11-30</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 90: sach-hay-ve-hanh-trinh-tro-ve.html -->
 <url>
   <loc>https://duongdenbinhyen.com/sach-hay-ve-hanh-trinh-tro-ve.html</loc>
-  <lastmod>2026-07-19</lastmod>
+  <lastmod>2026-11-30</lastmod>
   <priority>0.8</priority>
 </url>
 
@@ -2375,28 +2375,28 @@
 <!-- Trang 326: danh-thuc-con-nguoi-phi-thuong-trong-ban.html -->
 <url>
   <loc>https://duongdenbinhyen.com/danh-thuc-con-nguoi-phi-thuong-trong-ban.html</loc>
-  <lastmod>2026-10-24</lastmod>
+  <lastmod>2026-11-30</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 327: tuan-lam-viec-4-gio.html -->
 <url>
   <loc>https://duongdenbinhyen.com/tuan-lam-viec-4-gio.html</loc>
-  <lastmod>2026-10-24</lastmod>
+  <lastmod>2026-11-30</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 328: tu-tot-den-vi-dai.html -->
 <url>
   <loc>https://duongdenbinhyen.com/tu-tot-den-vi-dai.html</loc>
-  <lastmod>2026-10-24</lastmod>
+  <lastmod>2026-11-30</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 329: khoi-nghiep-tinh-gon.html -->
 <url>
   <loc>https://duongdenbinhyen.com/khoi-nghiep-tinh-gon.html</loc>
-  <lastmod>2026-10-24</lastmod>
+  <lastmod>2026-11-30</lastmod>
   <priority>0.8</priority>
 </url>
 
@@ -3245,6 +3245,24 @@
   <url>
     <loc>https://duongdenbinhyen.com/sach-hay-cho-hoc-sinh-cap-3.html</loc>
     <lastmod>2026-11-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <!-- Trang 464: sach-giup-giao-tiep-tot.html -->
+  <url>
+    <loc>https://duongdenbinhyen.com/sach-giup-giao-tiep-tot.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <!-- Trang 465: sach-giup-tang-eq.html -->
+  <url>
+    <loc>https://duongdenbinhyen.com/sach-giup-tang-eq.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <!-- Trang 466: sach-tam-ly-toi-pham-hay-nhat.html -->
+  <url>
+    <loc>https://duongdenbinhyen.com/sach-tam-ly-toi-pham-hay-nhat.html</loc>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>
