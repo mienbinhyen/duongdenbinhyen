@@ -609,6 +609,20 @@ html body .book-description[style*="#008080"]{color:#0b5e5e!important}
   body .pc-banner-chu .pcb-phu{font-size:min(19px,calc((100vw - 30px) / 20))!important;white-space:nowrap!important}
 }
 /* chan trang: dong tu khoa/hashtag nam duoi cung */
+/* Hinh bia sach trong bai: dung kho hinh (khong cat tron, khong tran cot) - 30/11 09:50 */
+.author-image-wrapper:has(.author-circle-img){width:100%!important;max-width:100%!important;height:auto!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;overflow:visible!important}
+.author-circle-img{display:block!important;padding:0!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:12px!important;border:0!important;margin:0 0 18px!important;box-shadow:0 10px 28px rgba(20,33,61,.10)!important}
+/* Tieu de chinh -> tieu de phu -> dau gach cach dieu (30/11 09:55) */
+.pc-co-phu::after{display:none!important}
+.pc-phu,section.pc-bai-sec h1+h3,.mby-section .mby-sub{display:block!important}
+.pc-phu::after,section.pc-bai-sec h1+h3::after,.mby-section .mby-sub::after{content:'';display:block;width:56px;height:2px;background:#b08d57;margin:12px auto 0;border-radius:2px}
+@media (min-width:1024px){
+  .pc-phu::after,section.pc-bai-sec h1+h3::after{margin:12px 0 0}
+  .mby-section .mby-sub::after{margin:12px auto 0}
+}
+@media (max-width:1023px){
+  section.pc-bai-sec h1+h3::after,.book-description.pc-phu::after{margin:12px 0 0}
+}
 
 </style>
 </head>
@@ -861,9 +875,9 @@ window.addEventListener('scroll', function() {
 <div class="pc-sau-banner" aria-hidden="true"></div>
 <section id="duongdenbinhyen" class="book-intro-section">
     <div class="container-paco">
-        <span class="section-label-sync">ĐƯỜNG ĐẾN BÌNH YÊN</span>
+        <span class="section-label-sync pc-co-phu">ĐƯỜNG ĐẾN BÌNH YÊN</span>
 
-        <p class="book-description">
+        <p class="book-description pc-phu">
             “Đích đến của mọi cuộc hành trình”
         </p>
         <img src="gioithieu_ddby.png" width="1365" height="910" alt="Đường Đến Bình Yên" class="book-image">
@@ -892,9 +906,9 @@ window.addEventListener('scroll', function() {
 
 <section id="thitham" class="book-intro-section">
     <div class="container-paco">
-        <span class="section-label-sync">LỜI THÌ THẦM TỪ CUỘC ĐỜI</span>
+        <span class="section-label-sync pc-co-phu">LỜI THÌ THẦM TỪ CUỘC ĐỜI</span>
 
-        <p class="book-description">
+        <p class="book-description pc-phu">
             “Những điều chưa bao giờ được nói thành lời.”
         </p>
         <img src="gioithieu_thitham.png" width="1440" height="960" alt="Lời thì thầm từ cuộc đời" class="book-image">
@@ -921,9 +935,9 @@ window.addEventListener('scroll', function() {
 
 <section id="mienbinhyen" class="book-intro-section">
     <div class="container-paco">
-        <span class="section-label-sync">MIỀN BÌNH YÊN</span>
+        <span class="section-label-sync pc-co-phu">MIỀN BÌNH YÊN</span>
 
-        <p class="book-description">
+        <p class="book-description pc-phu">
             “Vùng an yên giữa bão giông cuộc đời”
         </p>
         <img src="bia_mien-binh-yen_4t.webp" width="1500" height="746" alt="Miền Bình Yên" class="book-image">
@@ -1061,9 +1075,9 @@ window.addEventListener('scroll', function() {
 
 <section id="gioithieuduongdenbinhyen" class="book-intro-section">
     <div class="container-paco">
-        <span class="section-label-sync">ĐƯỜNG ĐẾN BÌNH YÊN</span>
+        <span class="section-label-sync pc-co-phu">ĐƯỜNG ĐẾN BÌNH YÊN</span>
 
-        <p class="book-description">
+        <p class="book-description pc-phu">
             “Đích đến của mọi cuộc hành trình”
         </p>
         <img src="bia_duong den binh yen_4t.jpg" width="1500" height="760" alt="Đường Đến Bình Yên" class="book-image">
@@ -1097,9 +1111,9 @@ window.addEventListener('scroll', function() {
 
 <section id="gioithieuthitham" class="book-intro-section">
     <div class="container-paco">
-        <span class="section-label-sync">LỜI THÌ THẦM TỪ CUỘC ĐỜI</span>
+        <span class="section-label-sync pc-co-phu">LỜI THÌ THẦM TỪ CUỘC ĐỜI</span>
 
-        <p class="book-description">
+        <p class="book-description pc-phu">
             “Những bài học dịu dàng giữa bộn bề cuộc sống”
         </p>
         <img src="bia_thi tham_4t.jpg" width="1500" height="760" alt="Lời thì thầm từ cuộc đời" class="book-image">
@@ -1126,9 +1140,9 @@ window.addEventListener('scroll', function() {
 
 <section id="gioithieumienbinhyen" class="book-intro-section">
     <div class="container-paco">
-        <span class="section-label-sync">MIỀN BÌNH YÊN</span>
+        <span class="section-label-sync pc-co-phu">MIỀN BÌNH YÊN</span>
 
-        <p class="book-description">
+        <p class="book-description pc-phu">
             “Có những điều, phải đến lúc đời buộc ta nằm xuống, ta mới thật sự thấm.”
         </p>
 

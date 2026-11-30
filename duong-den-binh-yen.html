@@ -622,6 +622,20 @@ html body .book-description[style*="#008080"]{color:#0b5e5e!important}
   body .pc-banner-chu .pcb-phu{font-size:min(19px,calc((100vw - 30px) / 20))!important;white-space:nowrap!important}
 }
 /* chan trang: dong tu khoa/hashtag nam duoi cung */
+/* Hinh bia sach trong bai: dung kho hinh (khong cat tron, khong tran cot) - 30/11 09:50 */
+.author-image-wrapper:has(.author-circle-img){width:100%!important;max-width:100%!important;height:auto!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;overflow:visible!important}
+.author-circle-img{display:block!important;padding:0!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:12px!important;border:0!important;margin:0 0 18px!important;box-shadow:0 10px 28px rgba(20,33,61,.10)!important}
+/* Tieu de chinh -> tieu de phu -> dau gach cach dieu (30/11 09:55) */
+.pc-co-phu::after{display:none!important}
+.pc-phu,section.pc-bai-sec h1+h3,.mby-section .mby-sub{display:block!important}
+.pc-phu::after,section.pc-bai-sec h1+h3::after,.mby-section .mby-sub::after{content:'';display:block;width:56px;height:2px;background:#b08d57;margin:12px auto 0;border-radius:2px}
+@media (min-width:1024px){
+  .pc-phu::after,section.pc-bai-sec h1+h3::after{margin:12px 0 0}
+  .mby-section .mby-sub::after{margin:12px auto 0}
+}
+@media (max-width:1023px){
+  section.pc-bai-sec h1+h3::after,.book-description.pc-phu::after{margin:12px 0 0}
+}
 
 </style>
 </head>
@@ -911,9 +925,10 @@ window.addEventListener('scroll', function() {
 <div class="pc-sau-banner" aria-hidden="true"></div>
 <section class="wisdom-section">
     <div class="pc-bai container-paco">
-        <h1 class="section-label-wisdom">ĐƯỜNG ĐẾN BÌNH YÊN</h1>
+        <h1 class="section-label-wisdom pc-co-phu">ĐƯỜNG ĐẾN BÌNH YÊN</h1>
+<h2 class="wisdom-subtitle pc-phu">Bản lĩnh đối diện và sự tỉnh thức trước nhân sinh</h2>
         
-        <h2 class="wisdom-subtitle">Bản lĩnh đối diện và sự tỉnh thức trước nhân sinh</h2>
+        
 
         <div class="wisdom-description">
             <p>Đường Đến Bình Yên không dành cho những ai tìm kiếm sự an ủi nhất thời; đây là hành trình của sự đối diện. Tác giả Thiện Nhân bóc tách những ảo tưởng về cuộc đời, buộc độc giả phải nhìn thẳng vào những góc khuất trong tâm trí để nhận ra bản chất của khổ đau và hạnh phúc. Cuốn sách khẳng định rằng bình yên chỉ thực sự hiện hữu khi con người đủ bản lĩnh để chấp nhận mọi quy luật khắc nghiệt của thực tại.</p>
