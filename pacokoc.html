@@ -432,7 +432,7 @@ window.fetch=function(u,o){if(typeof u!=="string"||u.indexOf(G)!==0)return goc(u
       </div>
     </div>
     <div class="ke" aria-labelledby="ke-td">
-      <div class="ke-dau"><h2 id="ke-td">Kệ sách PACOBOOKS</h2><span>KOC nhiều đơn nhất</span></div>
+      <div class="ke-dau"><h2 id="ke-td">Kệ sách PACOBOOKS</h2><span id="ke-phu">KOC nhiều đơn nhất</span></div>
       <div class="gay" id="gay" role="list"></div>
       <div class="ke-chu" aria-hidden="true"><span><i style="background:var(--vangh)"></i>Vàng</span><span><i style="background:var(--bac)"></i>Bạc</span><span><i style="background:var(--dong)"></i>Đồng</span></div>
     </div>
@@ -633,7 +633,7 @@ const hang=d=>d>50?"vang":d>30?"bac":"dong",tenHang={vang:"Vàng",bac:"Bạc",do
 (function(){const g=document.getElementById("gay"),bao=t=>{g.innerHTML=`<p style="margin:auto;padding:0 12px;text-align:center;color:var(--nhat,#666);font-size:17px;line-height:1.5;align-self:center">${t}</p>`};
  /* ECO 18/11: hiện ngay kệ sách lần trước (lưu trên máy), rồi cập nhật số mới */
  let cu="";try{cu=localStorage.getItem("paco_ke")||""}catch(x){}
- const ve=d=>{g.innerHTML="";const top=d.top||[];if(!top.length)return bao("Kệ sách tháng "+d.thang+" đang chờ những KOC đầu tiên.<br>Bạn có thể là người đứng đầu!");
+ const ve=d=>{g.innerHTML="";const top=d.top||[];/* ECO 01/12: đầu tháng chưa có đơn → hiện kệ sách tháng trước, ghi rõ tháng */const ph=document.getElementById("ke-phu");if(ph)ph.textContent=d.cu?"Tháng "+d.thang+" · KOC nhiều đơn nhất":"KOC nhiều đơn nhất";if(!top.length)return bao("Kệ sách tháng "+d.thang+" đang chờ những KOC đầu tiên.<br>Bạn có thể là người đứng đầu!");
   const max=Math.max(...top.map(k=>k.don));
   top.forEach((k,i)=>{const h=hang(k.don),el=document.createElement("div");el.className="cuon "+h;el.setAttribute("role","listitem");
    el.style.height=(40+60*k.don/max)+"%";el.style.animationDelay=(i*60)+"ms";el.setAttribute("aria-label",`Hạng ${i+1}: ${k.ten}, ${k.don} đơn, hạng ${tenHang[h]}`);
@@ -643,7 +643,7 @@ const hang=d=>d>50?"vang":d>30?"bac":"dong",tenHang={vang:"Vàng",bac:"Bạc",do
  };
  if(cu)try{ve(JSON.parse(cu))}catch(x){cu=""}
  fetch("https://script.google.com/macros/s/AKfycbydObMHbg3L9iCJCTb0y5IKco0kFjUmzFN8zw7zUn9l-fUxHligDLHzVEvXkUGhvwrx/exec?a=xepHang").then(r=>r.json()).then(d=>{
-  if(!d||!d.ok)throw 0;const moi=JSON.stringify({thang:d.thang,top:d.top||[]});try{localStorage.setItem("paco_ke",moi)}catch(x){}
+  if(!d||!d.ok)throw 0;const moi=JSON.stringify({thang:d.thang,top:d.top||[],cu:!!d.cu});try{localStorage.setItem("paco_ke",moi)}catch(x){}
   if(moi!==cu)ve(d);
  }).catch(()=>{if(!cu)bao("Chưa tải được bảng xếp hạng, vui lòng tải lại trang.")});
 })();
