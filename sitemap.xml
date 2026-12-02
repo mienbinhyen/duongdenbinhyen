@@ -232,7 +232,7 @@
 <!-- Trang 32: sach-hay-nen-doc.html -->
 <url>
   <loc>https://duongdenbinhyen.com/sach-hay-nen-doc.html</loc>
-  <lastmod>2026-06-09</lastmod>
+  <lastmod>2026-12-02</lastmod>
   <priority>0.8</priority>
 </url>
 
@@ -725,28 +725,28 @@
 <!-- Trang 96: cai-nghien-mang-xa-hoi.html -->
 <url>
   <loc>https://duongdenbinhyen.com/cai-nghien-mang-xa-hoi.html</loc>
-  <lastmod>2026-07-19</lastmod>
+  <lastmod>2026-12-02</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 97: so-co-don-khi-ve-gia.html -->
 <url>
   <loc>https://duongdenbinhyen.com/so-co-don-khi-ve-gia.html</loc>
-  <lastmod>2026-07-19</lastmod>
+  <lastmod>2026-12-02</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 98: cach-vuot-qua-tram-cam-nhe.html -->
 <url>
   <loc>https://duongdenbinhyen.com/cach-vuot-qua-tram-cam-nhe.html</loc>
-  <lastmod>2026-07-19</lastmod>
+  <lastmod>2026-12-02</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 99: khi-gia-dinh-khong-phai-noi-binh-yen.html -->
 <url>
   <loc>https://duongdenbinhyen.com/khi-gia-dinh-khong-phai-noi-binh-yen.html</loc>
-  <lastmod>2026-07-19</lastmod>
+  <lastmod>2026-12-02</lastmod>
   <priority>0.8</priority>
 </url>
 
@@ -1782,7 +1782,7 @@
 <!-- Trang 238: nha-xuat-ban-thong-tin-va-truyen-thong.html -->
 <url>
   <loc>https://duongdenbinhyen.com/nha-xuat-ban-thong-tin-va-truyen-thong.html</loc>
-  <lastmod>2026-09-12</lastmod>
+  <lastmod>2026-12-02</lastmod>
   <priority>0.8</priority>
 </url>
 
@@ -2424,21 +2424,21 @@
 <!-- Trang 333: toi-tai-gioi-ban-cung-the.html -->
 <url>
   <loc>https://duongdenbinhyen.com/toi-tai-gioi-ban-cung-the.html</loc>
-  <lastmod>2026-10-24</lastmod>
+  <lastmod>2026-12-02</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 334: luoc-su-thoi-gian.html -->
 <url>
   <loc>https://duongdenbinhyen.com/luoc-su-thoi-gian.html</loc>
-  <lastmod>2026-10-24</lastmod>
+  <lastmod>2026-12-02</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 335: homo-deus-luoc-su-tuong-lai.html -->
 <url>
   <loc>https://duongdenbinhyen.com/homo-deus-luoc-su-tuong-lai.html</loc>
-  <lastmod>2026-10-24</lastmod>
+  <lastmod>2026-12-02</lastmod>
   <priority>0.8</priority>
 </url>
 
@@ -3281,6 +3281,24 @@
   <url>
     <loc>https://duongdenbinhyen.com/sach-giup-nang-cao-tu-duy.html</loc>
     <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <!-- Trang 470: sach-cua-yuval-noah-harari.html -->
+  <url>
+    <loc>https://duongdenbinhyen.com/sach-cua-yuval-noah-harari.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <!-- Trang 471: sach-cua-stephen-hawking.html -->
+  <url>
+    <loc>https://duongdenbinhyen.com/sach-cua-stephen-hawking.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <!-- Trang 472: sach-cua-stephen-king.html -->
+  <url>
+    <loc>https://duongdenbinhyen.com/sach-cua-stephen-king.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>
