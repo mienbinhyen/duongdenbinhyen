@@ -1166,7 +1166,11 @@ document.addEventListener("DOMContentLoaded",function(){
             var _xong=function(kq){
                 if(/Trùng|NOMeta|Spam/.test(kq||'')){return;}
 		var eid='pur_'+Date.now()+'_'+Math.random().toString(36).slice(2,9);
-		try{if(typeof oaiq==='function'){oaiq('measure','order_created',{type:'contents',amount:g.tien,currency:'VND',contents:g.ids.map(function(i){return {id:String(i),content_type:'product',quantity:1}})},{event_id:eid});}}catch(e){}
+		var _ban=function(){try{if(typeof oaiq==='function'){oaiq('measure','order_created',{type:'contents',amount:g.tien,currency:'VND',contents:g.ids.map(function(i){return {id:String(i),content_type:'product',quantity:1}})},{event_id:eid});}}catch(e){}};
+		/* ECO 03/12: gửi SĐT khách đã mã hoá SHA-256 cho pixel OpenAI (đối sánh nâng cao, theo hướng dẫn OpenAI) — 0912345678 → 84912345678 */
+		try{var _s=String(formData.get("Số điện thoại")||'').replace(/\D/g,'');if(!/^84/.test(_s))_s='84'+_s.replace(/^0+/,'');
+		if(_s.length>=10&&window.crypto&&crypto.subtle&&typeof oaiq==='function'){crypto.subtle.digest('SHA-256',new TextEncoder().encode(_s)).then(function(b){oaiq('init',{pixelId:'818DNtT527qeyVA1a71doR',user:{phone_number_sha256:Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0');}).join('')}});}).catch(function(){}).then(_ban);return;}}catch(e){}
+		_ban();
             };
             var _thanhCong=function(){
                 msg.classList.remove('hidden');submitBtn.innerHTML="ĐÃ GỬI ĐƠN THÀNH CÔNG";pacoForm.reset();pacoCapNhat();
