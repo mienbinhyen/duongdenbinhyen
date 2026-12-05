@@ -903,7 +903,7 @@ THÌ THẦM
 </h1>
 <h2 class="wisdom-subtitle pc-phu">Đối thoại cùng thực tại và những lẽ đạo trong đời</h2>
 <div class="author-image-wrapper">
-<img src="bia_thi tham_4t.jpg" alt="Bìa sách Thì Thầm" class="author-circle-img">
+<img src="/bia_thi%20tham_4t-960w.webp" srcset="/bia_thi%20tham_4t-200w.webp 200w, /bia_thi%20tham_4t-480w.webp 480w, /bia_thi%20tham_4t-960w.webp 960w" sizes="(max-width: 1023px) 95vw, 514px" alt="Bìa sách Thì Thầm" class="author-circle-img">
 </div>
 
 <div class="wisdom-description">
@@ -1091,11 +1091,10 @@ THÌ THẦM
 
     <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 4px; background: #f9f9f9;">
         <iframe
-            src="https://www.youtube-nocookie.com/embed/wI6ezCOLrdQ?autoplay=1&mute=1&playsinline=1&rel=0&controls=1"
+            data-src="https://www.youtube-nocookie.com/embed/wI6ezCOLrdQ?autoplay=1&mute=1&playsinline=1&rel=0&controls=1"
             title="Giới thiệu sách: Lời thì thầm từ cuộc đời - Tác giả Thiện Nhân"
             style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; opacity: 1;"
             allow="autoplay; encrypted-media"
-            loading="lazy"
             allowfullscreen>
         </iframe>
     </div>
@@ -1757,4 +1756,5 @@ THÌ THẦM
 </div>
 <script src="https://ai.pacovn.com/widget/pacoai-widget.js" data-ma-nhung="pacoai-1-edd3fd49d0f568b2" data-do-rong-noi-dung="900" defer></script>
 <script src="like-binh-luan.js" data-api="https://script.google.com/macros/s/AKfycbzUlNC6AVsUBBYWqX3C81rf0N9Xi-VISGLrdO7Vy3naMSYY7jPc5vli4WqgsY8IvfWq/exec" data-page="/thitham.html" defer></script>
+<script id="pc-video-cham">/* ECO 05/12: video YouTube chỉ tải khi người xem cuộn tới */(function(){var f=document.querySelectorAll("iframe[data-src]");function n(e){if(e.dataset.src){e.src=e.dataset.src;e.removeAttribute("data-src")}}if(!("IntersectionObserver" in window)){f.forEach(n);return}var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){n(x.target);o.unobserve(x.target)}})},{rootMargin:"200px 0px"});f.forEach(function(e){o.observe(e)})})();</script>
 </body>

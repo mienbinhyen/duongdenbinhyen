@@ -675,7 +675,7 @@ body {
     <div class="paco-lb"></div>
     </div>
 
-    <img src="sach-phat-trien-ban-than.jpg"
+    <img src="/sach-phat-trien-ban-than-960w.webp" srcset="/sach-phat-trien-ban-than-200w.webp 200w, /sach-phat-trien-ban-than-480w.webp 480w, /sach-phat-trien-ban-than-960w.webp 960w" sizes="(max-width: 1023px) 100vw, 1084px"
          alt="Sách Phát Triển Bản Thân — Tác giả Thiện Nhân"
          width="1080" height="1350"
          style="width:100%;height:auto;display:block;margin-top:20px;"
@@ -718,8 +718,8 @@ body {
     </p>
 
     <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 4px; background: #f9f9f9;">
-        <iframe loading="lazy" 
-            src="https://www.youtube-nocookie.com/embed/wI6ezCOLrdQ?autoplay=1&mute=1&playsinline=1&rel=0&controls=1" 
+        <iframe 
+            data-src="https://www.youtube-nocookie.com/embed/wI6ezCOLrdQ?autoplay=1&mute=1&playsinline=1&rel=0&controls=1" 
             title="Giới thiệu sách: thì thầm - Tác giả Thiện Nhân"
             style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; opacity: 1;"
             allow="autoplay; encrypted-media" 
@@ -1550,5 +1550,6 @@ window.addEventListener('load',function(){
 
 <script src="https://ai.pacovn.com/widget/pacoai-widget.js" data-ma-nhung="pacoai-1-edd3fd49d0f568b2" data-do-rong-noi-dung="900" defer></script>
 <script src="like-binh-luan.js" data-api="https://script.google.com/macros/s/AKfycbzUlNC6AVsUBBYWqX3C81rf0N9Xi-VISGLrdO7Vy3naMSYY7jPc5vli4WqgsY8IvfWq/exec" data-page="/sach-phat-trien-ban-than.html" defer></script>
+<script id="pc-video-cham">/* ECO 05/12: video YouTube chỉ tải khi người xem cuộn tới */(function(){var f=document.querySelectorAll("iframe[data-src]");function n(e){if(e.dataset.src){e.src=e.dataset.src;e.removeAttribute("data-src")}}if(!("IntersectionObserver" in window)){f.forEach(n);return}var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){n(x.target);o.unobserve(x.target)}})},{rootMargin:"200px 0px"});f.forEach(function(e){o.observe(e)})})();</script>
 </body>
 </html>

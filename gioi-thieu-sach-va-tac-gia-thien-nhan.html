@@ -404,7 +404,7 @@ window.addEventListener('scroll', function() {
         </h1>
 
         <div class="author-image-wrapper">
-            <img src="tacgiathiennhan.jpg" alt="Tác giả Thiện Nhân" class="author-circle-img">
+            <img src="/tacgiathiennhan-450w.webp" srcset="/tacgiathiennhan-200w.webp 200w, /tacgiathiennhan-450w.webp 450w" sizes="(max-width: 1023px) 38vw, 155px" alt="Tác giả Thiện Nhân" class="author-circle-img">
         </div>
 
         <h2 class="wisdom-subtitle">Người viết và những trang sách đồng hành</h2>
@@ -502,8 +502,8 @@ window.addEventListener('scroll', function() {
     </p>
 
     <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 4px; background: #f9f9f9;">
-        <iframe loading="lazy" 
-            src="https://www.youtube-nocookie.com/embed/wI6ezCOLrdQ?autoplay=1&mute=1&playsinline=1&rel=0&controls=1" 
+        <iframe 
+            data-src="https://www.youtube-nocookie.com/embed/wI6ezCOLrdQ?autoplay=1&mute=1&playsinline=1&rel=0&controls=1" 
             title="Giới thiệu sách: Lời thì thầm từ cuộc đời - Tác giả Thiện Nhân"
             style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; opacity: 1;"
             allow="autoplay; encrypted-media" 
@@ -1376,4 +1376,5 @@ window.addEventListener('scroll', function() {
 </div>
 <script src="https://ai.pacovn.com/widget/pacoai-widget.js" data-ma-nhung="pacoai-1-edd3fd49d0f568b2" data-do-rong-noi-dung="900" defer></script>
 <script src="like-binh-luan.js" data-api="https://script.google.com/macros/s/AKfycbzUlNC6AVsUBBYWqX3C81rf0N9Xi-VISGLrdO7Vy3naMSYY7jPc5vli4WqgsY8IvfWq/exec" data-page="/gioi-thieu-sach-va-tac-gia-thien-nhan.html" defer></script>
+<script id="pc-video-cham">/* ECO 05/12: video YouTube chỉ tải khi người xem cuộn tới */(function(){var f=document.querySelectorAll("iframe[data-src]");function n(e){if(e.dataset.src){e.src=e.dataset.src;e.removeAttribute("data-src")}}if(!("IntersectionObserver" in window)){f.forEach(n);return}var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){n(x.target);o.unobserve(x.target)}})},{rootMargin:"200px 0px"});f.forEach(function(e){o.observe(e)})})();</script>
 </body>

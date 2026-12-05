@@ -414,8 +414,8 @@ window.addEventListener('scroll', function() {
     </h2>
 
     <div class="paco-video-wrapper">
-        <iframe loading="lazy" 
-            src="https://www.youtube-nocookie.com/embed/wI6ezCOLrdQ?autoplay=0&mute=0&playsinline=1&rel=0" 
+        <iframe 
+            data-src="https://www.youtube-nocookie.com/embed/wI6ezCOLrdQ?autoplay=0&mute=0&playsinline=1&rel=0" 
             allow="autoplay; encrypted-media" 
             allowfullscreen>
         </iframe>
@@ -447,8 +447,8 @@ window.addEventListener('scroll', function() {
     </h1>
 
     <div class="paco-video-wrapper">
-        <iframe loading="lazy" 
-            src="https://www.youtube-nocookie.com/embed/UYZOqzUTGds?autoplay=0&mute=0&playsinline=1&rel=0" 
+        <iframe 
+            data-src="https://www.youtube-nocookie.com/embed/UYZOqzUTGds?autoplay=0&mute=0&playsinline=1&rel=0" 
             title="Phác họa nhân vật Paco trong Đường Đến Bình Yên"
             allow="autoplay; encrypted-media" 
             allowfullscreen>
@@ -486,8 +486,8 @@ window.addEventListener('scroll', function() {
     </h2>
 
     <div class="paco-video-wrapper">
-        <iframe loading="lazy" 
-            src="https://www.youtube-nocookie.com/embed/mkHNz79aidI?rel=0" 
+        <iframe 
+            data-src="https://www.youtube-nocookie.com/embed/mkHNz79aidI?rel=0" 
             allowfullscreen>
         </iframe>
     </div>
@@ -568,21 +568,21 @@ window.addEventListener('scroll', function() {
 <div class="paco-catalog-wrapper">
     <div class="paco-catalog-item">
         <a href="https://duongdenbinhyen.com/sach-mien-binh-yen.html">
-            <img src="biamienbinhyen.webp" alt="Miền Bình Yên">
+            <img src="/biamienbinhyen-960w.webp" srcset="/biamienbinhyen-200w.webp 200w, /biamienbinhyen-480w.webp 480w, /biamienbinhyen-960w.webp 960w" sizes="(max-width: 1023px) 29vw, 341px" alt="Miền Bình Yên">
         </a>
         <a href="https://duongdenbinhyen.com/sach-mien-binh-yen.html" class="paco-btn-detail">Xem chi tiết</a>
     </div>
 
     <div class="paco-catalog-item">
         <a href="https://duongdenbinhyen.com/">
-            <img src="DDBY_bia.webp" alt="Đường Đến Bình Yên">
+            <img src="/DDBY_bia-960w.webp" srcset="/DDBY_bia-200w.webp 200w, /DDBY_bia-480w.webp 480w, /DDBY_bia-960w.webp 960w" sizes="(max-width: 1023px) 29vw, 341px" alt="Đường Đến Bình Yên">
         </a>
         <a href="https://duongdenbinhyen.com/tacphammoi.html#duongdenbinhyen" class="paco-btn-detail">Xem chi tiết</a>
     </div>
 
     <div class="paco-catalog-item">
         <a href="https://duongdenbinhyen.com/">
-            <img src="thitham_bia.webp" alt="Lời thì thầm từ cuộc đời">
+            <img src="/thitham_bia-960w.webp" srcset="/thitham_bia-200w.webp 200w, /thitham_bia-480w.webp 480w, /thitham_bia-960w.webp 960w" sizes="(max-width: 1023px) 29vw, 341px" alt="Lời thì thầm từ cuộc đời">
         </a>
         <a href="https://duongdenbinhyen.com/tacphammoi.html#thitham" class="paco-btn-detail">Xem chi tiết</a>
     </div>
@@ -1747,4 +1747,5 @@ window.addEventListener('scroll', function() {
 </div>
 <script src="https://ai.pacovn.com/widget/pacoai-widget.js" data-ma-nhung="pacoai-1-edd3fd49d0f568b2" data-do-rong-noi-dung="900" defer></script>
 <script src="like-binh-luan.js" data-api="https://script.google.com/macros/s/AKfycbzUlNC6AVsUBBYWqX3C81rf0N9Xi-VISGLrdO7Vy3naMSYY7jPc5vli4WqgsY8IvfWq/exec" data-page="/truyenthong.html" defer></script>
+<script id="pc-video-cham">/* ECO 05/12: video YouTube chỉ tải khi người xem cuộn tới */(function(){var f=document.querySelectorAll("iframe[data-src]");function n(e){if(e.dataset.src){e.src=e.dataset.src;e.removeAttribute("data-src")}}if(!("IntersectionObserver" in window)){f.forEach(n);return}var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){n(x.target);o.unobserve(x.target)}})},{rootMargin:"200px 0px"});f.forEach(function(e){o.observe(e)})})();</script>
 </body>
