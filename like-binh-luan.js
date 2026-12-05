@@ -19,7 +19,7 @@
       var body = JSON.stringify({ a: 'view', p: P });
       if (navigator.sendBeacon) navigator.sendBeacon(API, new Blob([body], { type: 'text/plain' }));
       else fetch(API, { method: 'POST', body: body, keepalive: true });
-    }, 1500);
+    }, 4000);
   });
 
   /* ---- Lấy số liệu trang (dùng chung cho 👍 và khung bình luận, chỉ gọi 1 lần) ---- */
@@ -44,7 +44,7 @@
     menu.insertBefore(pb, menu.firstChild);
     var pn = pb.querySelector('span'), pcount = 0; /* số thật, hiện từ 1 lượt trở lên */
     function pshow(n) { pcount = n || 0; pn.textContent = pcount > 0 ? pcount : ''; }
-    window.addEventListener('load', function () { setTimeout(function () { getData().then(function (d) { pshow(d.plikes); }); }, 800); });
+    window.addEventListener('load', function () { setTimeout(function () { getData().then(function (d) { pshow(d.plikes); }); }, 3500); });
     pb.onclick = function () {
       if (pon) return; pon = true; pb.classList.add('on');
       pshow(pcount + 1);
