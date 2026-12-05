@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chính sách và Giới thiệu | Đường Đến Bình Yên | Tác giả Thiện Nhân</title>
+<title>Chính sách và Giới thiệu | Đường Đến Bình Yên</title>
 <meta name="keywords" content="Chính sách bảo mật, chính sách bán hàng, bảo hành sách, Đường Đến Bình Yên, Tác giả Thiện Nhân, Thì Thầm, Miền Bình Yên, mua sách online, pacobooks" />
 <meta name="description" content="Tìm hiểu về sứ mệnh lan tỏa tri thức của Đường Đến Bình Yên cùng các chính sách bảo mật, bán hàng và bảo hành chính thức cho độc giả của Tác giả Thiện Nhân.">
 <meta name="google-site-verification" content="e6RdS_fFeq2ZbD9cQTTdKpOzAaOb1n4i-UXj9XudBQc" />
@@ -1499,7 +1499,7 @@ window.addEventListener('scroll', function() {
 
 // 2. Bộ đếm lấy số thực tế từ Sheet của Ông Paco (Thay thế hoàn toàn API cũ)
     const counterEl = document.getElementById('paco-counter');
-    if (counterEl) {
+    if (counterEl) setTimeout(function(){ /* ECO 05/12: bộ đếm gọi sau 3,5 giây để không làm chậm lúc mở trang */
         fetch('https://script.google.com/macros/s/AKfycbyaf5xLxC48RljyIwlerotX1e38b01BxKtahswy2ZdTjMAGksYJfM-Y6fnBGrwz5fh8Ig/exec')
             .then(res => res.text())
             .then(data => {
@@ -1510,7 +1510,7 @@ window.addEventListener('scroll', function() {
                 // Nếu mạng lỗi, giữ nguyên số cũ, không nhảy bậy
                 console.log("Lỗi kết nối máy chủ bộ đếm");
             });
-    }
+    }, 3500);
 });
 </script>
 

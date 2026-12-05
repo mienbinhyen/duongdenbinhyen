@@ -1409,7 +1409,7 @@ window.addEventListener('load', function() {
     }
 // 2. Bộ đếm lấy số thực tế từ Sheet của Ông Paco (Thay thế hoàn toàn API cũ)
     const counterEl = document.getElementById('paco-counter');
-    if (counterEl) {
+    if (counterEl) setTimeout(function(){ /* ECO 05/12: bộ đếm gọi sau 3,5 giây để không làm chậm lúc mở trang */
         fetch('https://script.google.com/macros/s/AKfycbyaf5xLxC48RljyIwlerotX1e38b01BxKtahswy2ZdTjMAGksYJfM-Y6fnBGrwz5fh8Ig/exec')
             .then(res => res.text())
             .then(data => {
@@ -1420,7 +1420,7 @@ window.addEventListener('load', function() {
                 // Nếu mạng lỗi, giữ nguyên số cũ, không nhảy bậy
                 console.log("Lỗi kết nối máy chủ bộ đếm");
             });
-    }
+    }, 3500);
 });
 
 </script>

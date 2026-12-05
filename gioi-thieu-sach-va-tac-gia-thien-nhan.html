@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Giới thiệu Sách và Tác giả Thiện Nhân | Những trang viết từ trải nghiệm</title>
-<meta name="description" content="Khám phá thế giới nội tâm qua những cuốn sách của Tác giả Thiện Nhân. Những trang viết đúc kết từ trải nghiệm thực tế, mang lại góc nhìn nhân sinh sâu sắc và sự bình yên cho độc giả." />
+<title>Giới thiệu Sách và Tác giả Thiện Nhân | PACOBOOKS</title>
+<meta name="description" content="Những cuốn sách của Tác giả Thiện Nhân, đúc kết từ trải nghiệm thực tế: góc nhìn nhân sinh sâu sắc và chút bình yên cho người đọc." />
 <meta name="keywords" content="Tác giả Thiện Nhân, tac gia thien nhan, sách Thiện Nhân, Những trang viết từ trải nghiệm, sách nhân sinh Thiện Nhân, giới thiệu tác giả Thiện Nhân, đường đến bình yên, miền bình yên" />
 <meta property="og:site_name" content="Miền Bình Yên" />
 <meta name="google-site-verification" content="e6RdS_fFeq2ZbD9cQTTdKpOzAaOb1n4i-UXj9XudBQc" />
@@ -511,7 +511,7 @@ window.addEventListener('scroll', function() {
         </iframe>
     </div>
 
-    <p style="font-family: 'Times New Roman', serif; color: #999; font-size: 0.85em; margin-top: 15px; text-align: justify;">
+    <p style="font-family: 'Times New Roman', serif; color: #666; font-size: 0.85em; margin-top: 15px; text-align: justify;">
         Hashtag: #thitham #langnghe #tamhon #camxuc #thiennhan #dieukydieu #binhyentamhon #sachmoi #mienbinhyen #tacgiathiennhan
     </p>
 </section>
@@ -1078,7 +1078,7 @@ window.addEventListener('scroll', function() {
 
 // 2. Bộ đếm lấy số thực tế từ Sheet của Ông Paco (Thay thế hoàn toàn API cũ)
     const counterEl = document.getElementById('paco-counter');
-    if (counterEl) {
+    if (counterEl) setTimeout(function(){ /* ECO 05/12: bộ đếm gọi sau 3,5 giây để không làm chậm lúc mở trang */
         fetch('https://script.google.com/macros/s/AKfycbyaf5xLxC48RljyIwlerotX1e38b01BxKtahswy2ZdTjMAGksYJfM-Y6fnBGrwz5fh8Ig/exec')
             .then(res => res.text())
             .then(data => {
@@ -1089,7 +1089,7 @@ window.addEventListener('scroll', function() {
                 // Nếu mạng lỗi, giữ nguyên số cũ, không nhảy bậy
                 console.log("Lỗi kết nối máy chủ bộ đếm");
             });
-    }
+    }, 3500);
 });
 </script>
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Truyền thông và Phóng sự | Tác giả Thiện Nhân | Miền Bình Yên</title>
 <meta name="keywords" content="Truyền thông, phóng sự tác giả Thiện Nhân, video sách Đường Đến Bình Yên, video sách Lời thì thầm từ cuộc đời, Miền Bình Yên, phác họa nhân vật Paco, sách chữa lành, pacobooks" />
-<meta name="description" content="Xem các phóng sự độc quyền về Tác giả Thiện Nhân và hành trình ra đời của tác phẩm Đường Đến Bình Yên, Lời thì thầm từ cuộc đời. Những thước phim chân thực về sự tĩnh tại và chữa lành.">    
+<meta name="description" content="Phóng sự về Tác giả Thiện Nhân và hành trình ra đời của Đường Đến Bình Yên, Lời thì thầm từ cuộc đời: những thước phim chân thực về tĩnh tại và chữa lành.">    
 <link rel="canonical" href="https://duongdenbinhyen.com/truyenthong.html" />
 <meta name="google-site-verification" content="e6RdS_fFeq2ZbD9cQTTdKpOzAaOb1n4i-UXj9XudBQc" />
     
@@ -416,6 +416,7 @@ window.addEventListener('scroll', function() {
     <div class="paco-video-wrapper">
         <iframe 
             data-src="https://www.youtube-nocookie.com/embed/wI6ezCOLrdQ?autoplay=0&mute=0&playsinline=1&rel=0" 
+            title="Video PACOBOOKS trên YouTube"
             allow="autoplay; encrypted-media" 
             allowfullscreen>
         </iframe>
@@ -488,6 +489,7 @@ window.addEventListener('scroll', function() {
     <div class="paco-video-wrapper">
         <iframe 
             data-src="https://www.youtube-nocookie.com/embed/mkHNz79aidI?rel=0" 
+            title="Video PACOBOOKS trên YouTube"
             allowfullscreen>
         </iframe>
     </div>
@@ -1441,7 +1443,7 @@ window.addEventListener('scroll', function() {
 
 // 2. Bộ đếm lấy số thực tế từ Sheet của Ông Paco (Thay thế hoàn toàn API cũ)
     const counterEl = document.getElementById('paco-counter');
-    if (counterEl) {
+    if (counterEl) setTimeout(function(){ /* ECO 05/12: bộ đếm gọi sau 3,5 giây để không làm chậm lúc mở trang */
         fetch('https://script.google.com/macros/s/AKfycbyaf5xLxC48RljyIwlerotX1e38b01BxKtahswy2ZdTjMAGksYJfM-Y6fnBGrwz5fh8Ig/exec')
             .then(res => res.text())
             .then(data => {
@@ -1452,7 +1454,7 @@ window.addEventListener('scroll', function() {
                 // Nếu mạng lỗi, giữ nguyên số cũ, không nhảy bậy
                 console.log("Lỗi kết nối máy chủ bộ đếm");
             });
-    }
+    }, 3500);
 });
 </script>
 

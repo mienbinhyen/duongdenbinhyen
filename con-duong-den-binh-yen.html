@@ -308,7 +308,7 @@ body {
 }
 .news-card-img .news-card-desc {
     font-size: 0.78em;
-    color: #777;
+    color: #5f6672;
     margin-top: 2px;
     line-height: 1.3;
 }
@@ -1076,7 +1076,7 @@ html body .book-description[style*="#008080"]{color:#0b5e5e!important}
   .ban-doc-tim>*{max-width:none!important;padding-left:0!important;padding-right:0!important}
   /* mau dong bo trang chu: xanh dam + vang */
   .pc-bai h2,.pc-bai .mby-heading{color:var(--dam)!important;border-left-color:var(--vang)!important}
-  .pc-bai .mby-label,.pc-bai .mby-tag,.pc-bai .mby-subtitle,.pc-bai .mby-sub{color:var(--vang)!important}
+  .pc-bai .mby-label,.pc-bai .mby-tag,.pc-bai .mby-subtitle,.pc-bai .mby-sub{color:#7d6136!important}
   .pc-bai .mby-title{color:var(--dam)!important}
   .pc-bai .mby-chapters li{border-color:var(--vien)!important;color:var(--dam)!important;background:#fffdf8!important}
   .pc-bai .mby-quote{background:#fffaf0!important;color:var(--dam)!important;border-color:var(--vang)!important}
@@ -1596,7 +1596,7 @@ window.addEventListener('load', function() {
     }
 // 2. Bộ đếm lấy số thực tế từ Sheet của Ông Paco (Thay thế hoàn toàn API cũ)
     const counterEl = document.getElementById('paco-counter');
-    if (counterEl) {
+    if (counterEl) setTimeout(function(){ /* ECO 05/12: bộ đếm gọi sau 3,5 giây để không làm chậm lúc mở trang */
         fetch('https://script.google.com/macros/s/AKfycbyaf5xLxC48RljyIwlerotX1e38b01BxKtahswy2ZdTjMAGksYJfM-Y6fnBGrwz5fh8Ig/exec')
             .then(res => res.text())
             .then(data => {
@@ -1607,7 +1607,7 @@ window.addEventListener('load', function() {
                 // Nếu mạng lỗi, giữ nguyên số cũ, không nhảy bậy
                 console.log("Lỗi kết nối máy chủ bộ đếm");
             });
-    }
+    }, 3500);
 });
 
 </script>
