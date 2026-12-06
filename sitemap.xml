@@ -240,7 +240,7 @@
 <!-- Trang 33: sach-chua-lanh.html -->
 <url>
   <loc>https://duongdenbinhyen.com/sach-chua-lanh.html</loc>
-  <lastmod>2026-06-09</lastmod>
+  <lastmod>2026-12-06</lastmod>
   <priority>0.8</priority>
 </url>
 
@@ -855,28 +855,28 @@
 <!-- Trang 113: ap-luc-phai-lay-chong-lay-vo.html -->
 <url>
   <loc>https://duongdenbinhyen.com/ap-luc-phai-lay-chong-lay-vo.html</loc>
-  <lastmod>2026-07-19</lastmod>
+  <lastmod>2026-12-06</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 114: moi-di-lam-cam-thay-lac-long.html -->
 <url>
   <loc>https://duongdenbinhyen.com/moi-di-lam-cam-thay-lac-long.html</loc>
-  <lastmod>2026-07-19</lastmod>
+  <lastmod>2026-12-06</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 115: sach-doc-truoc-khi-ngu.html -->
 <url>
   <loc>https://duongdenbinhyen.com/sach-doc-truoc-khi-ngu.html</loc>
-  <lastmod>2026-07-19</lastmod>
+  <lastmod>2026-12-06</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 116: hoc-cach-noi-khong.html -->
 <url>
   <loc>https://duongdenbinhyen.com/hoc-cach-noi-khong.html</loc>
-  <lastmod>2026-07-19</lastmod>
+  <lastmod>2026-12-06</lastmod>
   <priority>0.8</priority>
 </url>
 
@@ -1827,14 +1827,14 @@
 <!-- Trang 244: nha-xuat-ban-hong-duc.html -->
 <url>
   <loc>https://duongdenbinhyen.com/nha-xuat-ban-hong-duc.html</loc>
-  <lastmod>2026-11-23</lastmod>
+  <lastmod>2026-12-06</lastmod>
   <priority>0.6</priority>
 </url>
 
 <!-- Trang 245: nha-xuat-ban-khoa-hoc-tu-nhien-va-cong-nghe.html -->
 <url>
   <loc>https://duongdenbinhyen.com/nha-xuat-ban-khoa-hoc-tu-nhien-va-cong-nghe.html</loc>
-  <lastmod>2026-09-13</lastmod>
+  <lastmod>2026-12-06</lastmod>
   <priority>0.6</priority>
 </url>
 
@@ -2466,7 +2466,7 @@
 <!-- Trang 339: tram-nam-co-don.html -->
 <url>
   <loc>https://duongdenbinhyen.com/tram-nam-co-don.html</loc>
-  <lastmod>2026-12-03</lastmod>
+  <lastmod>2026-12-06</lastmod>
   <priority>0.8</priority>
 </url>
 
@@ -2522,21 +2522,21 @@
 <!-- Trang 347: thep-da-toi-the-day.html -->
 <url>
   <loc>https://duongdenbinhyen.com/thep-da-toi-the-day.html</loc>
-  <lastmod>2026-10-24</lastmod>
+  <lastmod>2026-12-06</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 348: nhat-ky-anne-frank.html -->
 <url>
   <loc>https://duongdenbinhyen.com/nhat-ky-anne-frank.html</loc>
-  <lastmod>2026-10-24</lastmod>
+  <lastmod>2026-12-06</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 349: nguoi-dua-dieu.html -->
 <url>
   <loc>https://duongdenbinhyen.com/nguoi-dua-dieu.html</loc>
-  <lastmod>2026-10-24</lastmod>
+  <lastmod>2026-12-06</lastmod>
   <priority>0.8</priority>
 </url>
 
@@ -3353,6 +3353,24 @@
   <url>
     <loc>https://duongdenbinhyen.com/sach-cua-guillaume-musso.html</loc>
     <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <!-- Trang 482: sach-cua-agatha-christie.html -->
+  <url>
+    <loc>https://duongdenbinhyen.com/sach-cua-agatha-christie.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <!-- Trang 483: sach-cua-marc-levy.html -->
+  <url>
+    <loc>https://duongdenbinhyen.com/sach-cua-marc-levy.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <!-- Trang 484: sach-cua-lo-tan.html -->
+  <url>
+    <loc>https://duongdenbinhyen.com/sach-cua-lo-tan.html</loc>
+    <lastmod>2026-12-06</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>
