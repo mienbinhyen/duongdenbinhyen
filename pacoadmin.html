@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Quản trị KOC — PACOBOOKS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -576,6 +576,22 @@ body:not(.xem-cong) #app .thanh .ra .nut-ra{width:88px;padding:6px 4px 8px!impor
 @media (max-width:860px){.thanh nav a[data-v="thu"] .thu-chu{display:none}.thanh nav a[data-v="thu"] svg{width:21px;height:21px}}
 .thu-tt b{margin-right:6px}.thu-tt b::after{content:" ·"}.thu-ph span{white-space:nowrap}
 @media (max-width:640px){.thu-tt{display:flex;flex-direction:column;gap:2px}.thu-tt b{margin:0;overflow:hidden;text-overflow:ellipsis}.thu-tt b::after{content:""}.thu-ph{font-size:14px;color:var(--nhat,#667085);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tb-qt li.mo .thu-ph{white-space:normal}}
+/* ECO 07/12: điện thoại — menu chân trang nhấc lên trên vạch Home và 2 góc bo của màn hình iPhone (cần viewport-fit=cover) */
+@media (max-width:860px){
+body #app .thanh nav{padding:0 2px max(0px,calc(env(safe-area-inset-bottom) - 20px))!important}
+body #app .thanh nav a{font-size:clamp(7px,calc(3.3vw - 3.1px),11px);letter-spacing:-.3px;padding:0;height:50px;white-space:nowrap;overflow:hidden}
+body #app .thanh nav a[data-v="thu"] .thu-chu{display:inline}
+body #app .thanh nav a[data-v="thu"] svg{width:18px;height:18px}
+.chinh{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+}
+/* ECO 07/12: Việc cần duyệt — mã KOC cạnh tiêu đề */
+#ds-viec .viec-dau{display:flex;align-items:center;gap:12px;min-width:0}#ds-viec .viec-dau b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ds-viec .viec-ma{margin-left:auto;padding-left:12px;border-left:1.5px solid #d9e1ee;color:var(--muc);font-size:14px;font-weight:600;line-height:20px;white-space:nowrap;flex:none}
+/* ECO 07/12: điện thoại — Việc cần duyệt: nút xếp hàng ngang dưới nội dung, dễ bấm */
+@media (max-width:600px){
+#ds-viec li{grid-template-columns:28px minmax(0,1fr)!important;row-gap:10px}
+#ds-viec li>.nut{grid-column:1/-1!important;flex-direction:row!important;gap:8px;border-left:0!important;padding-left:0!important;align-self:auto!important}
+#ds-viec li>.nut .btn{flex:1 1 0;width:auto!important;height:36px!important;padding:0 6px!important;font-size:14.5px!important}
+}
 </style>
 <!-- ECO 18/11: logo PACOBOOKS nền trắng -->
 <link rel="icon" href="https://duongdenbinhyen.com/koc-icon.png" type="image/png">
@@ -676,9 +692,9 @@ body:not(.xem-cong) #app .thanh .ra .nut-ra{width:88px;padding:6px 4px 8px!impor
 
 <script>/* ECO 21/11/2026 — CHỌN MÁY CHỦ Google/Vultr (Ông bật ở pacoadmin). Mọi lệnh gửi Apps Script tự đi sang máy đang chọn; Vultr không trả lời: lệnh đọc tự hỏi lại Google, 5 phút sau mới thử lại Vultr. Gỡ: xóa cả thẻ script này */
 (function(){var G="https://script.google.com/macros/s/AKfycbydObMHbg3L9iCJCTb0y5IKco0kFjUmzFN8zw7zUn9l-fUxHligDLHzVEvXkUGhvwrx/exec",V="https://api.duongdenbinhyen.com/",DOC={qtDuLieu:1,qtDon:1,koc:1,tenKoc:1,xepHang:1,kiemTrung:1,taiHopDong:1},goc=window.fetch.bind(window),loi=0;try{loi=+sessionStorage.getItem("mayChuLoi")||0}catch(x){}
-var hong=function(){chon=Promise.resolve("google");try{sessionStorage.setItem("mayChuLoi",Date.now())}catch(x){}};
-var chon=Date.now()-loi<3e5?Promise.resolve("google"):new Promise(function(xong){var ac=new AbortController(),h=setTimeout(function(){ac.abort()},1500);goc(V+"may-chu",{signal:ac.signal,cache:"no-store"}).then(function(r){return r.json()}).then(function(d){clearTimeout(h);xong(d.may==="vultr"?"vultr":"google")}).catch(function(){clearTimeout(h);hong();xong("google")})});
-window.fetch=function(u,o){if(typeof u!=="string"||u.indexOf(G)!==0)return goc(u,o);return chon.then(function(m){if(m!=="vultr")return goc(u,o);var a="";try{a=o&&o.body?JSON.parse(o.body).a:new URL(u).searchParams.get("a")}catch(x){}return goc(V+u.slice(G.length),o).then(function(r){if(r.status>=500)throw new Error("Vultr "+r.status);return r}).catch(function(e){hong();if(!DOC[a])throw e;return goc(u,o)})})}})();</script>
+var hong=function(){};
+/* ECO 07/12: bỏ Google, luôn chạy Cloudflare */var chon=Promise.resolve("vultr");
+window.fetch=function(u,o){if(typeof u!=="string"||u.indexOf(G)!==0)return goc(u,o);return chon.then(function(m){if(m!=="vultr")return goc(u,o);var a="";try{a=o&&o.body?JSON.parse(o.body).a:new URL(u).searchParams.get("a")}catch(x){}return goc(V+u.slice(G.length),o).then(function(r){if(r.status>=500)throw new Error("Vultr "+r.status);return r}).catch(function(e){throw e})})}})();</script>
 <script>
 function gui(b,fn){const f=b.form;if(f&&!f.reportValidity())return;fn()}
 const API_URL="https://script.google.com/macros/s/AKfycbydObMHbg3L9iCJCTb0y5IKco0kFjUmzFN8zw7zUn9l-fUxHligDLHzVEvXkUGhvwrx/exec";
@@ -702,12 +718,12 @@ let QT=null;
 /* ECO 03/12: bỏ số liệu cũ đọc trước/giữa lúc đang duyệt — tránh việc đã duyệt hiện lại */
 let GHI_CHO=0,GHI_LAN=0;function cuQua(t0){return GHI_CHO>0||t0<GHI_LAN}
 function taiQT(){const t0=Date.now();dangCN(1);return goi("qtDuLieu",{token:layTk()}).finally(()=>dangCN(-1)).then(d=>{if(cuQua(t0)){document.body.classList.remove("dang-tai");return}QT=d;KOC=d.koc;apQT(d.qt);veTatCa();document.body.classList.remove("dang-tai");try{localStorage.setItem("qt_dl",JSON.stringify(d))}catch(x){}}).catch(loi)}
-function apQT(q){if(!q)return;window.LA_CHU=!!q.chu;document.body.classList.toggle("khoa-tt",!q.mo);$("qt-ai").textContent=q.ten+" · ";if($("qt-ai2"))$("qt-ai2").textContent=q.ten;const phu=q.phu||[],tn=x=>x.ten.replace(/'/g,"");$("qt-cong").innerHTML=(q.chu?`<label class="qt-cong" title="Máy chủ đang chạy hệ thống"><input type="checkbox" data-may ${MAY==="vultr"?"checked":""} onchange="doiMay(this)">Máy chủ <span data-may-chu>${MAY==="vultr"?"Vultr":"Google"}</span></label>`:"")+phu.map(x=>`<label class="qt-cong" title="Cho ${x.ten} thao tác"><input type="checkbox" data-qt="${tn(x)}" ${x.mo?"checked":""} onchange="qtBat(this,'${tn(x)}')">${x.ten}</label>`).join("");$("qt-cong2").innerHTML=(q.chu?`<label class="nut-ra nut-cong">Máy chủ<input type="checkbox" data-may ${MAY==="vultr"?"checked":""} onchange="doiMay(this)"><small class="ten-nho"><i></i><span data-may-chu>${MAY==="vultr"?"Vultr":"Google"}</span></small></label>`:"")+phu.map(x=>`<label class="nut-ra nut-cong">${e(x.ten)}<input type="checkbox" data-qt="${tn(x)}" ${x.mo?"checked":""} onchange="qtBat(this,'${tn(x)}')"><small class="ten-nho"><i></i><span data-qt-chu>${x.mo?"Đang bật":"Đang tắt"}</span></small></label>`).join("");if(q.chu)docMay()}
+function apQT(q){if(!q)return;window.LA_CHU=!!q.chu;document.body.classList.toggle("khoa-tt",!q.mo);$("qt-ai").textContent=q.ten+" · ";if($("qt-ai2"))$("qt-ai2").textContent=q.ten;const phu=q.phu||[],tn=x=>x.ten.replace(/'/g,"");$("qt-cong").innerHTML=(q.chu?`<label class="qt-cong" title="Máy chủ đang chạy hệ thống"><input type="checkbox" data-may ${MAY==="vultr"?"checked":""} onchange="doiMay(this)">Máy chủ <span data-may-chu>Cloudflare</span></label>`:"")+phu.map(x=>`<label class="qt-cong" title="Cho ${x.ten} thao tác"><input type="checkbox" data-qt="${tn(x)}" ${x.mo?"checked":""} onchange="qtBat(this,'${tn(x)}')">${x.ten}</label>`).join("");$("qt-cong2").innerHTML=(q.chu?`<label class="nut-ra nut-cong">Máy chủ<input type="checkbox" data-may ${MAY==="vultr"?"checked":""} onchange="doiMay(this)"><small class="ten-nho"><i></i><span data-may-chu>Cloudflare</span></small></label>`:"")+phu.map(x=>`<label class="nut-ra nut-cong">${e(x.ten)}<input type="checkbox" data-qt="${tn(x)}" ${x.mo?"checked":""} onchange="qtBat(this,'${tn(x)}')"><small class="ten-nho"><i></i><span data-qt-chu>${x.mo?"Đang bật":"Đang tắt"}</span></small></label>`).join("");if(q.chu)docMay()}
 /* ECO 20/11: chọn máy chủ Google/Vultr (chỉ tài khoản chính). Đọc trạng thái từ Vultr /may-chu (nhanh, không ghi gì); Vultr không trả lời = đang chạy Google */
-const API_V="https://api.duongdenbinhyen.com/";var MAY="google";
-function veMay(){document.querySelectorAll("input[data-may]").forEach(x=>x.checked=MAY==="vultr");document.querySelectorAll("[data-may-chu]").forEach(x=>x.textContent=MAY==="vultr"?"Vultr":"Google")}
-function docMay(){const ac=new AbortController(),h=setTimeout(()=>ac.abort(),2500);fetch(API_V+"may-chu",{signal:ac.signal,cache:"no-store"}).then(r=>r.json()).then(d=>{clearTimeout(h);MAY=d.may==="vultr"?"vultr":"google";veMay()}).catch(()=>{clearTimeout(h);MAY="google";veMay()})}
-function doiMay(o){const m=o.checked?"vultr":"google";MAY=m;veMay();goi("qtMayChu",{token:layTk(),may:m}).then(d=>{MAY=d.may;veMay();bao("Đã chuyển máy chủ sang "+(d.may==="vultr"?"Vultr":"Google"))}).catch(x=>{MAY=m==="vultr"?"google":"vultr";veMay();loi(x)})}
+const API_V="https://api.duongdenbinhyen.com/";var MAY="vultr";
+function veMay(){document.querySelectorAll("input[data-may]").forEach(x=>x.checked=true);document.querySelectorAll("[data-may-chu]").forEach(x=>x.textContent="Cloudflare")}
+function docMay(){MAY="vultr";veMay()}
+function doiMay(o){o.checked=true;veMay()}
 function qtBat(o,ten){const v=o.checked,dat=b=>{document.querySelectorAll("input[data-qt]").forEach(x=>{if(x.dataset.qt===ten){x.checked=b;const s=x.parentNode.querySelector("[data-qt-chu]");if(s)s.textContent=b?"Đang bật":"Đang tắt"}})};dat(v);goi("qtMoQuyen",{token:layTk(),ten:ten,mo:v}).then(d=>bao((d.mo?"Đã bật":"Đã tắt")+" quyền thao tác của "+ten)).catch(x=>{dat(!v);loi(x)})}
 function moQuyen(o,ten){goi("qtMoQuyen",{token:layTk(),ten:ten,mo:o.checked}).then(d=>bao((d.mo?"Đã bật":"Đã tắt")+" quyền thao tác của "+ten)).catch(x=>{o.checked=!o.checked;loi(x)})}
 document.querySelectorAll('form').forEach(f=>f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();const b=f.querySelector('[data-chinh]');b&&b.click()}}));
@@ -821,7 +837,7 @@ function veViec(){const V=QT.viec,T=QT.tong,dem=c=>V.filter(v=>c.includes(v[5]))
  $("cs-don").textContent=don;$("cs-don-p").textContent=truoc?(don>=truoc?"+":"")+Math.round((don-truoc)/truoc*100)+"% so với tháng "+(n===1?12:n-1):"Tháng "+n;
  $("cs-dt").textContent=f(T.doanhThu);$("cs-hh").textContent=f(T.hhThang);$("cs-hh-p").textContent="Đã trả "+f(daTra);
  $("top-chan").textContent=T.koc+" KOC · "+don+" đơn tháng "+n;
- $("ds-viec").innerHTML=V.map((v,i)=>[v,i,KOC.findIndex(k=>k.ma===v[4])]).sort((x,y)=>y[2]-x[2]||x[1]-y[1]).map(x=>x[0]).map(v=>`<li><span class="bt" style="background:${v[0]}">${KY[v[3]]}</span><div><b>${e(v[1])}</b><small>${e(v[2])}</small></div><div class="nut">${/^(dk|s1|s2)$/.test(v[5])?`<button class="btn btn-vien btn-nho" onclick="chepGui('${v[4]}',this)">Sao chép</button>`:""}<button class="btn btn-vien btn-nho" onclick="xemViec('${v[4]}')">Xem</button>${v[5]==="dc"?`<button class="btn btn-muc btn-nho" onclick="xemDC('${v[4]}')">Duyệt</button>`:`${v[5]==="vd"?`<button class="btn btn-vien btn-nho" onclick="chuaDat(this,'${v[4]}')">Chưa đạt</button>`:""}<button class="btn btn-muc btn-nho" onclick="duyet(this,'${v[3]}','${v[4]}','${v[5]}')">${v[5]==="chi"?"Đã chi":"Duyệt"}</button>`}</div></li>`).join("")||`<li class="trong"><div><small>Không có việc chờ duyệt.</small></div></li>`;
+ $("ds-viec").innerHTML=V.map((v,i)=>[v,i,KOC.findIndex(k=>k.ma===v[4])]).sort((x,y)=>y[2]-x[2]||x[1]-y[1]).map(x=>x[0]).map(v=>`<li><span class="bt" style="background:${v[0]}">${KY[v[3]]}</span><div><div class="viec-dau"><b>${e(v[1])}</b>${v[4]?`<span class="viec-ma">${e(v[4])}</span>`:""}</div><small>${e(v[2])}</small></div><div class="nut">${/^(dk|s1|s2)$/.test(v[5])?`<button class="btn btn-vien btn-nho" onclick="chepGui('${v[4]}',this)">Sao chép</button>`:""}<button class="btn btn-vien btn-nho" onclick="xemViec('${v[4]}')">Xem</button>${v[5]==="dc"?`<button class="btn btn-muc btn-nho" onclick="xemDC('${v[4]}')">Duyệt</button>`:`${v[5]==="vd"?`<button class="btn btn-vien btn-nho" onclick="chuaDat(this,'${v[4]}')">Chưa đạt</button>`:""}<button class="btn btn-muc btn-nho" onclick="duyet(this,'${v[3]}','${v[4]}','${v[5]}')">${v[5]==="chi"?"Đã chi":"Duyệt"}</button>`}</div></li>`).join("")||`<li class="trong"><div><small>Không có việc chờ duyệt.</small></div></li>`;
  /* ECO 22/11: tài khoản thử (tên có "Thử nghiệm") và KOC thanh lý luôn xếp cuối kệ */const thu=laThu;/* ECO 22/11: 10 KOC thật (có đơn hoặc đang hoạt động) xếp theo số đơn, tài khoản thử nối ở cuối */const hdg=k=>k.dk==="ok"&&k.hd==="ok"&&!k.tamDung&&k.trangThai!=="Thanh lý"&&!k.loai;$("ds-top").innerHTML=KOC.filter(k=>!thu(k)&&(k.don||hdg(k))).sort((a,b)=>b.don-a.don).slice(0,10).concat(KOC.filter(k=>thu(k)&&k.don).sort((a,b)=>b.don-a.don)).map((k,i)=>{const h=hang(k.don)||["nhat"];return `<li><span class="bt" style="background:var(--${h[0]==="vang"?"vang":h[0]})">${i+1}</span><div><b>${e(k.ten)}</b><small>${f(k.hh)} hoa hồng</small></div><span class="num" style="font-weight:600;color:var(--muc)">${k.don} đơn</span></li>`}).join("")||`<li class="trong"><div><small>Chưa có đơn thành công tháng này.</small></div></li>`}
 function xemViec(ma){document.querySelector(".thanh nav a[data-v=koc]").click();$("tim-koc").value=ma;$("loc-tt").value="";$("loc-hang").value="";veKoc();const b=document.querySelector("#ds-koc .ten-koc");b&&b.click()}
 function moTL(tl,ma,a){const i=KOC.findIndex(k=>k.ma===ma),k=KOC[i];if(!k)return;
