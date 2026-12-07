@@ -1177,7 +1177,7 @@ document.addEventListener("DOMContentLoaded",function(){
                 setTimeout(function(){submitBtn.disabled=false;submitBtn.innerHTML="HOÀN TẤT ĐẶT HÀNG";msg.classList.add('hidden');},5000);
             };
             /* ECO 25/11: gửi đơn về Apps Script chung trên Sheet PACOBOOKS-AFFILIATE (nguyenhelp02) để quản lý trên web admin */
-            fetch("https://script.google.com/macros/s/AKfycbydObMHbg3L9iCJCTb0y5IKco0kFjUmzFN8zw7zUn9l-fUxHligDLHzVEvXkUGhvwrx/exec",{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'datDon',nguon:formData.get("Nguon_Don")||'gpt.html',ref:'',ten:formData.get("Họ và Tên"),sdt:formData.get("Số điện thoại"),diaChi:diaChiGop,soCuon:g.n,soLuong:1,sach:g.sach,bot:formData.get('confirm_email')||'',ghiChu:'',ip:window.clientIP||(typeof clientIP!=='undefined'?clientIP:'')})})
+            fetch("https://api.duongdenbinhyen.com/",{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'datDon',nguon:formData.get("Nguon_Don")||'gpt.html',ref:'',ten:formData.get("Họ và Tên"),sdt:formData.get("Số điện thoại"),diaChi:diaChiGop,soCuon:g.n,soLuong:1,sach:g.sach,bot:formData.get('confirm_email')||'',ghiChu:'',ip:window.clientIP||(typeof clientIP!=='undefined'?clientIP:'')})})
             .then(function(r){return r.text();})
             .then(function(kq){_xong(kq);_thanhCong();})
             .catch(function(err){console.error('Không đọc được phản hồi sheet:',err);_xong('');_thanhCong();});
