@@ -916,28 +916,28 @@
 <!-- Trang 121: binh-yen-tu-ben-trong.html -->
 <url>
   <loc>https://duongdenbinhyen.com/binh-yen-tu-ben-trong.html</loc>
-  <lastmod>2026-07-19</lastmod>
+  <lastmod>2026-12-08</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 122: khi-tinh-yeu-khong-con-nhu-xua.html -->
 <url>
   <loc>https://duongdenbinhyen.com/khi-tinh-yeu-khong-con-nhu-xua.html</loc>
-  <lastmod>2026-11-25</lastmod>
+  <lastmod>2026-12-08</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 123: song-gia-tao-de-vua-long-moi-nguoi.html -->
 <url>
   <loc>https://duongdenbinhyen.com/song-gia-tao-de-vua-long-moi-nguoi.html</loc>
-  <lastmod>2026-07-19</lastmod>
+  <lastmod>2026-12-08</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 124: lam-me-ma-van-co-don.html -->
 <url>
   <loc>https://duongdenbinhyen.com/lam-me-ma-van-co-don.html</loc>
-  <lastmod>2026-07-19</lastmod>
+  <lastmod>2026-12-08</lastmod>
   <priority>0.8</priority>
 </url>
 
@@ -1848,7 +1848,7 @@
 <!-- Trang 247: nha-xuat-ban-khoa-hoc-xa-hoi.html -->
 <url>
   <loc>https://duongdenbinhyen.com/nha-xuat-ban-khoa-hoc-xa-hoi.html</loc>
-  <lastmod>2026-09-13</lastmod>
+  <lastmod>2026-12-08</lastmod>
   <priority>0.6</priority>
 </url>
 
@@ -2571,28 +2571,28 @@
 <!-- Trang 354: so-do.html -->
 <url>
   <loc>https://duongdenbinhyen.com/so-do.html</loc>
-  <lastmod>2026-10-24</lastmod>
+  <lastmod>2026-12-08</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 355: chi-pheo.html -->
 <url>
   <loc>https://duongdenbinhyen.com/chi-pheo.html</loc>
-  <lastmod>2026-10-24</lastmod>
+  <lastmod>2026-12-08</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 356: tat-den.html -->
 <url>
   <loc>https://duongdenbinhyen.com/tat-den.html</loc>
-  <lastmod>2026-10-24</lastmod>
+  <lastmod>2026-12-08</lastmod>
   <priority>0.8</priority>
 </url>
 
 <!-- Trang 357: cho-toi-xin-mot-ve-di-tuoi-tho.html -->
 <url>
   <loc>https://duongdenbinhyen.com/cho-toi-xin-mot-ve-di-tuoi-tho.html</loc>
-  <lastmod>2026-10-24</lastmod>
+  <lastmod>2026-12-08</lastmod>
   <priority>0.8</priority>
 </url>
 
@@ -3389,6 +3389,24 @@
   <url>
     <loc>https://duongdenbinhyen.com/sach-cua-ray-dalio.html</loc>
     <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <!-- Trang 488: sach-cua-dostoevsky.html -->
+  <url>
+    <loc>https://duongdenbinhyen.com/sach-cua-dostoevsky.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <!-- Trang 489: sach-cua-andrew-huberman.html -->
+  <url>
+    <loc>https://duongdenbinhyen.com/sach-cua-andrew-huberman.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <!-- Trang 490: sach-cua-mac-ngon.html -->
+  <url>
+    <loc>https://duongdenbinhyen.com/sach-cua-mac-ngon.html</loc>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>
