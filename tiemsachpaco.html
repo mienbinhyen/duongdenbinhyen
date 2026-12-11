@@ -1188,9 +1188,11 @@ document.addEventListener("DOMContentLoaded",function(){
             formData.append("Địa chỉ nhận sách",diaChiGop);
             /* --- HẾT PHẦN GỘP ĐỊA CHỈ --- */
 
-            formData.append("IP",clientIP);
+            formData.append("IP",window.clientIP||"");
             /* ECO-ADD: keepalive:true — giữ request gửi tiếp dù khách thoát trang ngay lập tức */
             /* ECO 30/10: đọc phản hồi của sheet — "Trùng NOMeta"/"Spam" thì KHÔNG bắn Purchase. Lỗi đọc phản hồi thì xử lý như cũ (vẫn báo thành công + bắn) */
+            /* ECO 11/12: máy không lưu đơn (ok:false) thì không bắn pixel, mở lại nút */
+            var _loiGui=function(){submitBtn.disabled=false;submitBtn.innerHTML="GỬI LẠI ĐƠN HÀNG";var t=document.getElementById('pacoLoiGui');if(!t){t=document.createElement('div');t.id='pacoLoiGui';t.style.cssText='color:#b30000;text-align:center;margin:8px 0;font-size:14.5px;';submitBtn.parentNode.insertBefore(t,submitBtn.nextSibling);}t.textContent='Chưa gửi được đơn. Quý khách bấm gửi lại hoặc gọi 0933 22 33 01.';};
             var _xong=function(kq){
                 if(/Trùng|NOMeta|Spam/.test(kq||'')){return;}
                 if(typeof gtag==='function'){gtag('event','conversion',{'send_to':'AW-18152807118/6X77CKC53aocEM61989D','value':g.tien,'currency':'VND','transaction_id':'PACO'+Date.now()});}
@@ -1201,9 +1203,9 @@ document.addEventListener("DOMContentLoaded",function(){
                 setTimeout(function(){submitBtn.disabled=false;submitBtn.innerHTML="HOÀN TẤT ĐẶT HÀNG";msg.classList.add('hidden');},5000);
             };
             /* ECO 11/12: gửi đơn về hệ chung với app KOC (api.duongdenbinhyen.com), như gpt.html */
-            fetch("https://api.duongdenbinhyen.com/",{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'datDon',nguon:formData.get("Nguon_Don")||'GOOGLE ADS',ref:pacoRef(document.getElementById('fKoc').value),ten:formData.get("Họ và Tên"),sdt:formData.get("Số điện thoại"),diaChi:diaChiGop,soCuon:g.n,soLuong:g.sl,sach:g.sach,bot:formData.get('confirm_email')||'',ghiChu:document.getElementById('fGhiChu').value,ip:window.clientIP||(typeof clientIP!=='undefined'?clientIP:'')})})
+            fetch("https://api.duongdenbinhyen.com/",{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'datDon',nguon:formData.get("Nguon_Don")||'GOOGLE ADS',ref:pacoRef(document.getElementById('fKoc').value),ten:formData.get("Họ và Tên"),sdt:formData.get("Số điện thoại"),diaChi:diaChiGop,soCuon:g.n,soLuong:g.sl,sach:g.sach,bot:formData.get('confirm_email')||'',ghiChu:document.getElementById('fGhiChu').value,ip:window.clientIP||''})})
             .then(function(r){return r.text();})
-            .then(function(kq){_xong(kq);_thanhCong();})
+            .then(function(kq){var j=null;try{j=JSON.parse(kq);}catch(e){}if(j&&j.ok===false){_loiGui();return;}var t=document.getElementById('pacoLoiGui');if(t)t.remove();_xong(kq);_thanhCong();})
             .catch(function(err){console.error('Không đọc được phản hồi sheet:',err);_xong('');_thanhCong();});
         });
     }

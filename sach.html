@@ -954,7 +954,7 @@
         </div>
         <div style="text-align:center;font-size:11px;color:#0d3b7a;font-weight:600;margin:-8px 0 6px 0;">📞 Vui lòng nghe máy, chúng tôi sẽ gọi xác nhận trước khi gửi sách!</div>
         <div class="paco-input-wrapper">
-        <input type="tel" name="Số điện thoại" class="paco-input" placeholder="Số điện thoại - nhập đủ 10 số" required onfocus="if(!window.icSent&&typeof fbq==='function'){window.icSent=1;var g=pacoGoi();fbq('track','InitiateCheckout',{content_ids:g.ids,content_type:'product',currency:'VND',value:g.tien,num_items:g.n});}">
+        <input type="tel" name="Số điện thoại" class="paco-input" placeholder="Số điện thoại - nhập đủ 10 số" required onfocus="if(!window.icSent&&typeof fbq==='function'){window.icSent=1;var g=pacoGoi();fbq('track','InitiateCheckout',{content_ids:g.ids,content_type:'product',currency:'VND',value:g.tien,num_items:g.n*(g.sl||1)});}">
         </div>
         <div style="text-align:left;font-size:11px;color:#0d3b7a;font-weight:600;margin:0 0 6px 0;">📍 Địa chỉ sau sáp nhập xã/huyện/tỉnh</div>
         <div class="paco-input-wrapper">
@@ -1144,7 +1144,7 @@ function pacoCapNhat(){
 }
 function pacoGoForm(){
     var g=pacoCapNhat();
-    if(typeof fbq==='function'&&g.n){fbq('track','AddToCart',{content_ids:g.ids,content_type:'product',currency:'VND',value:g.tien,num_items:g.n});}
+    if(typeof fbq==='function'&&g.n){fbq('track','AddToCart',{content_ids:g.ids,content_type:'product',currency:'VND',value:g.tien,num_items:g.n*(g.sl||1)});}
     document.getElementById('datsach').scrollIntoView({behavior:'smooth'});
 }
 function pacoChonGoi(codes){
@@ -1190,32 +1190,34 @@ document.addEventListener("DOMContentLoaded",function(){
             formData.append("Địa chỉ nhận sách",diaChiGop);
             /* --- HẾT PHẦN GỘP ĐỊA CHỈ --- */
 
-            formData.append("IP",clientIP);
+            formData.append("IP",window.clientIP||"");
             /* ECO-ADD: keepalive:true — giữ request gửi tiếp dù khách thoát trang ngay lập tức */
             /* ECO 30/10: đọc phản hồi của sheet — "Trùng NOMeta"/"Spam" thì KHÔNG bắn Purchase. Lỗi đọc phản hồi thì xử lý như cũ (vẫn báo thành công + bắn) */
+            /* ECO 11/12: máy không lưu đơn (ok:false) thì không bắn pixel, mở lại nút */
+            var _loiGui=function(){submitBtn.disabled=false;submitBtn.innerHTML="GỬI LẠI ĐƠN HÀNG";var t=document.getElementById('pacoLoiGui');if(!t){t=document.createElement('div');t.id='pacoLoiGui';t.style.cssText='color:#b30000;text-align:center;margin:8px 0;font-size:14.5px;';submitBtn.parentNode.insertBefore(t,submitBtn.nextSibling);}t.textContent='Chưa gửi được đơn. Quý khách bấm gửi lại hoặc gọi 0933 22 33 01.';};
             var _xong=function(kq){
-                if(/NOMeta|Spam/.test(kq||'')){return;}
+                if(/Trùng|NOMeta|Spam/.test(kq||'')){return;}
 		var eid='pur_'+Date.now()+'_'+Math.random().toString(36).slice(2,9);
 		var _ph=((pacoForm.querySelector('input[type=tel]')||{}).value||'').replace(/\D/g,'').replace(/^0/,'84');
 		if(typeof fbq!=='function'){return;}
 		var _am={country:'vn'};if(_ph)_am.ph=_ph;if(_fn)_am.fn=_fn;if(_ln)_am.ln=_ln;if(_ct)_am.ct=_ct;
 		var _ext=_ph?_ph.replace(/^84/,'0'):'';if(_ext)_am.external_id=_ext;
 		fbq('init','935549958850787',_am);
-		fbq('track','Purchase',{currency:'VND',value:g.tien,content_ids:g.ids,content_type:'product',num_items:g.n},{eventID:eid});
+		fbq('track','Purchase',{currency:'VND',value:g.tien,content_ids:g.ids,content_type:'product',num_items:g.n*(g.sl||1)},{eventID:eid});
 		var fbp=(document.cookie.match(/(?:^|;\s*)_fbp=([^;]+)/)||[])[1]||'';
 		var extId=_ext;
 		var _fbc=(document.cookie.match(/(?:^|;\s*)_fbc=([^;]+)/)||[])[1]||'';if(!_fbc){try{_fbc=localStorage.getItem('paco_fbc')||'';}catch(e){}}if(!_fbc){var _fcl=(location.search.match(/[?&]fbclid=([^&]+)/)||[])[1];if(_fcl)_fbc='fb.1.'+Date.now()+'.'+_fcl;}
                 /* ECO-ADD: keepalive:true — giữ request gửi tiếp dù khách thoát trang ngay lập tức */
-                fetch('https://meta-capi-paco.tgthiennhan.workers.dev/',{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({event_name:'Purchase',value:g.tien,currency:'VND',action_source:'website',content_ids:g.ids.join(','),content_type:'product',num_items:g.n,fbp:fbp,external_id:extId,event_id:eid,fbc:_fbc,ph:_ph,fn:_fn,ln:_ln,ct:_ct,country:'vn',event_source_url:location.href.split('?')[0],test_event_code:((location.search.match(/[?&]test_event_code=([^&]+)/)||[])[1]||'')})});
+                fetch('https://meta-capi-paco.tgthiennhan.workers.dev/',{method:'POST',mode:'no-cors',keepalive:true,body:new URLSearchParams({event_name:'Purchase',value:g.tien,currency:'VND',action_source:'website',content_ids:g.ids.join(','),content_type:'product',num_items:g.n*(g.sl||1),fbp:fbp,external_id:extId,event_id:eid,fbc:_fbc,ph:_ph,fn:_fn,ln:_ln,ct:_ct,country:'vn',event_source_url:location.href.split('?')[0],test_event_code:((location.search.match(/[?&]test_event_code=([^&]+)/)||[])[1]||'')})});
             };
             var _thanhCong=function(){
                 msg.classList.remove('hidden');submitBtn.innerHTML="ĐÃ GỬI ĐƠN THÀNH CÔNG";pacoForm.reset();pacoCapNhat();
                 setTimeout(function(){submitBtn.disabled=false;submitBtn.innerHTML="HOÀN TẤT ĐẶT HÀNG";msg.classList.add('hidden');},5000);
             };
             /* ECO 11/12: gửi đơn về hệ chung với app KOC (api.duongdenbinhyen.com) — Ông Paco chốt mọi landing về 1 sheet */
-            fetch("https://api.duongdenbinhyen.com/",{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'datDon',nguon:formData.get("Nguon_Don")||'sach.html',ref:pacoRef(document.getElementById('fKoc').value),ten:formData.get("Họ và Tên"),sdt:formData.get("Số điện thoại"),diaChi:diaChiGop,soCuon:g.n,soLuong:g.sl,sach:g.sach,bot:formData.get('confirm_email')||'',ghiChu:document.getElementById('fGhiChu').value,ip:window.clientIP||(typeof clientIP!=='undefined'?clientIP:'')})})
+            fetch("https://api.duongdenbinhyen.com/",{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'datDon',nguon:formData.get("Nguon_Don")||'sach.html',ref:pacoRef(document.getElementById('fKoc').value),ten:formData.get("Họ và Tên"),sdt:formData.get("Số điện thoại"),diaChi:diaChiGop,soCuon:g.n,soLuong:g.sl,sach:g.sach,bot:formData.get('confirm_email')||'',ghiChu:document.getElementById('fGhiChu').value,ip:window.clientIP||''})})
             .then(function(r){return r.text();})
-            .then(function(kq){_xong(kq);_thanhCong();})
+            .then(function(kq){var j=null;try{j=JSON.parse(kq);}catch(e){}if(j&&j.ok===false){_loiGui();return;}var t=document.getElementById('pacoLoiGui');if(t)t.remove();_xong(kq);_thanhCong();})
             .catch(function(err){console.error('Không đọc được phản hồi sheet:',err);_xong('');_thanhCong();});
         });
     }
