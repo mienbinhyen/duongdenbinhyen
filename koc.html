@@ -1039,10 +1039,11 @@ window.fetch=function(u,o){if(typeof u!=="string"||u.indexOf(G)!==0)return goc(u
     </div>
 </div>
 <style>
-    .paco-stats-box { align-items: center; gap: 14px !important; }
-    .bct-logo { display: flex; cursor: default; -webkit-tap-highlight-color: transparent; }
-    .bct-logo img { height: 52px !important; width: auto; display: block; }
-    .bct-cot { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .paco-stats-box { align-items: center; justify-content: space-evenly !important; gap: 4px !important; flex-wrap: nowrap; }
+    .bct-logo { display: flex; cursor: default; -webkit-tap-highlight-color: transparent; flex-shrink: 0; }
+    .bct-logo img { height: min(30px, 7.6vw) !important; width: auto; display: block; }
+    .bct-cot { display: contents; }
+    .paco-stats-box .stats-item { font-size: min(11px, 2.85vw) !important; padding: 4px min(8px, 1.6vw) !important; white-space: nowrap; flex-shrink: 0; }
 </style>
 
 </main>
