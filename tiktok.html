@@ -1192,7 +1192,8 @@ document.addEventListener("DOMContentLoaded",function(){
                 msg.classList.remove('hidden');submitBtn.innerHTML="ĐÃ GỬI ĐƠN THÀNH CÔNG";pacoForm.reset();pacoCapNhat();
                 setTimeout(function(){submitBtn.disabled=false;submitBtn.innerHTML="HOÀN TẤT ĐẶT HÀNG";msg.classList.add('hidden');},5000);
             };
-            fetch("https://script.google.com/macros/s/AKfycbwAGVaRQr7qtDZS_BMyrIdT5RjqqRUFPEAsq8iYwokUugB5E5Z3TQ3y-XRyMQE4pk-S/exec",{method:'POST',keepalive:true,body:formData})
+            /* ECO 11/12: gửi đơn về hệ chung với app KOC (api.duongdenbinhyen.com) — Ông Paco chốt mọi landing về 1 sheet */
+            fetch("https://api.duongdenbinhyen.com/",{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'datDon',nguon:formData.get("Nguon_Don")||'tiktok',ref:'',ten:formData.get("Họ và Tên"),sdt:formData.get("Số điện thoại"),diaChi:diaChiGop,soCuon:g.n,soLuong:1,sach:g.sach,bot:formData.get('confirm_email')||'',ghiChu:'',ip:window.clientIP||(typeof clientIP!=='undefined'?clientIP:'')})})
             .then(function(r){return r.text();})
             .then(function(kq){_xong(kq);_thanhCong();})
             .catch(function(err){console.error('Không đọc được phản hồi sheet:',err);_xong('');_thanhCong();});
