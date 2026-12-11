@@ -512,6 +512,20 @@
     #datsach .da-chon .goi-goi-y { color: #b30000 !important; font-size: 12px; font-weight: bold; margin-top: 3px; padding-top: 3px; border-top: 1px dashed #f5c518; text-align: left; }
     #datsach .da-chon .loi { color: #b30000 !important; font-weight: bold; }
     </style>
+<style>/* ECO 11/12: ô số lượng + mã KOC giống koc.html */
+    .chon-sl { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; font-size: 14.5px; color: #1a1a1a; font-weight: bold; }
+    .chon-sl button { width: 30px; height: 30px; border: 1px solid #b30000; background: #fff; color: #b30000; border-radius: 6px; font-size: 19px; line-height: 1; cursor: pointer; }
+    .chon-sl input { width: 46px; height: 30px; text-align: center; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; -moz-appearance: textfield; }
+    .chon-sl input::-webkit-outer-spin-button, .chon-sl input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.sl-koc{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;margin-top:10px}
+.sl-koc .chon-sl{margin:0;min-width:0;height:48px;box-sizing:border-box;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:4px;padding:0 6px 0 10px;border:1px solid #ccc;border-radius:8px;background:#fafafa;font-size:14px;white-space:nowrap}
+.sl-koc .chon-sl span{display:none}.sl-koc .chon-sl{justify-content:center!important;gap:12px!important}
+.sl-koc .chon-sl button{width:30px;height:28px;flex:none;font-size:18px;margin-top:4px}
+.sl-koc .chon-sl input{width:30px;height:28px;margin-top:4px;flex:none;border:0;background:transparent;font-size:16px;font-weight:normal;padding:0}
+.sl-koc #fKoc{height:48px!important;border-radius:8px!important}
+.sl-koc>*{position:relative}.sl-koc .nhan-vien{position:absolute;left:50%;transform:translateX(-50%);top:-7px;padding:0 5px;font-size:12.5px;line-height:14px;font-weight:400;letter-spacing:0;font-style:normal;font-family:Arial,sans-serif;color:#333;white-space:nowrap;background:linear-gradient(to bottom,transparent 50%,#fafafa 50%);pointer-events:none;z-index:1}.sl-koc .chon-sl .nhan-vien{top:-8px}
+@media (max-width:480px){.sl-koc .chon-sl{justify-content:center;gap:10px;padding:0 6px}.sl-koc .chon-sl span{display:none}.sl-koc .chon-sl button{width:34px;height:28px}.sl-koc .chon-sl input{width:34px}}
+</style>
 </head>
 
 
@@ -950,6 +964,9 @@
             <input type="text" name="Xã Phường" class="paco-input" style="flex:1;min-width:0;" placeholder="Xã/Phường" required>
             <input type="text" name="Tỉnh Thành phố" class="paco-input" style="flex:1;min-width:0;" placeholder="Thành phố/Tỉnh" required>
         </div>
+        <div class="paco-input-wrapper">
+            <textarea id="fGhiChu" class="paco-input" maxlength="500" rows="1" placeholder="Ghi chú cho đơn hàng (nếu có)" style="font-family:Arial,sans-serif;resize:none;overflow:hidden;min-height:0;line-height:1.4;"></textarea>
+        </div>
         <div class="chon-sach">
             <div class="chon-sach-title">Chọn sách bạn muốn nhận</div>
             <div class="chon-grid">
@@ -957,6 +974,7 @@
                 <label class="chon-item"><input type="checkbox" class="chon-cb" value="ddby" checked><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800' viewBox='0 0 600 800'/%3E" data-pc-src="biaduongdenbinhyen11.webp" data-pc-srcset="biaduongdenbinhyen11-120w.webp 120w, biaduongdenbinhyen11-240w.webp 240w, biaduongdenbinhyen11-360w.webp 360w, biaduongdenbinhyen11-480w.webp 480w, biaduongdenbinhyen11.webp 600w" sizes="(max-width: 450px) 13vw, 56px" alt="" width="600" height="878" loading="lazy"><span>Đường Đến Bình Yên</span></label>
                 <label class="chon-item"><input type="checkbox" class="chon-cb" value="tt" checked><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='800' viewBox='0 0 600 800'/%3E" data-pc-src="biathitham11.webp" data-pc-srcset="biathitham11-120w.webp 120w, biathitham11-240w.webp 240w, biathitham11-360w.webp 360w, biathitham11-480w.webp 480w, biathitham11.webp 600w" sizes="(max-width: 450px) 13vw, 56px" alt="" width="600" height="878" loading="lazy"><span>Lời Thì Thầm</span></label>
             </div>
+            <div class="sl-koc"><div class="chon-sl" aria-label="Số lượng"><i class="nhan-vien">Số lượng</i><span>Số lượng:</span><button type="button" onclick="pacoDoiSL(-1)">−</button><input type="number" id="fSoLuong" name="Số lượng" value="1" min="1" max="99" inputmode="numeric"><button type="button" onclick="pacoDoiSL(1)">+</button></div><div><i class="nhan-vien">Mã giới thiệu KOC</i><input type="text" id="fKoc" style="width:100%;min-width:0;height:38px;padding:0 10px;border:1px solid #ccc;border-radius:6px;font-size:16px;box-sizing:border-box;display:block;background-color:#fafafa;color:#1a1a1a;text-align:center;" placeholder="VD: PACO11" aria-label="Nhập mã giới thiệu KOC" autocomplete="off" autocapitalize="characters" maxlength="12"></div></div>
             <div class="da-chon" id="daChon"></div>
         </div>
         <input type="hidden" name="Nguon_Don" value="sach.html">
@@ -1105,21 +1123,23 @@ var PACO_SACH={
 var PACO_GIA={1:129000,2:245000,3:298000};
 function pacoGoi(){
     var cs=[].slice.call(document.querySelectorAll('.chon-cb:checked')).map(function(c){return c.value;});
-    var n=cs.length,tien=PACO_GIA[n]||0,ids,goi;
+    var n=cs.length,sl=pacoSoLuong(),tien=(PACO_GIA[n]||0)*sl,ids,goi;
     if(n===3){ids=['tronbo3cuon'];goi='Trọn bộ 3 cuốn';}
     else if(n===2&&cs.indexOf('ddby')>-1&&cs.indexOf('tt')>-1){ids=['Combo Sách Miền Bình Yên'];goi='Bộ 2 cuốn';}
     else{ids=cs.map(function(k){return PACO_SACH[k].id;});goi=n===2?'Bộ 2 cuốn':(n===1?'1 cuốn lẻ':'');}
-    return {codes:cs,n:n,tien:tien,ids:ids,goi:goi,sach:cs.map(function(k){return PACO_SACH[k].ten;}).join(' + ')};
+    return {codes:cs,n:n,sl:sl,tien:tien,ids:ids,goi:goi,sach:cs.map(function(k){return PACO_SACH[k].ten;}).join(' + ')};
 }
 function pacoVnd(v){return v.toLocaleString('vi-VN')+'đ';}
+function pacoSoLuong(){var el=document.getElementById('fSoLuong');var n=el?parseInt(el.value)||1:1;return Math.max(1,Math.min(99,n));}
+function pacoDoiSL(d){var el=document.getElementById('fSoLuong');el.value=Math.max(1,Math.min(99,pacoSoLuong()+d));pacoCapNhat();}
 function pacoCapNhat(){
     var g=pacoGoi(),el=document.getElementById('daChon');
-    document.getElementById('fGoi').value=g.goi;
+    document.getElementById('fGoi').value=g.goi+(g.sl>1?' × '+g.sl:'');
     document.getElementById('fSach').value=g.sach;
     document.getElementById('fTien').value=g.tien?g.tien:'';
     if(!g.n){el.innerHTML='<span class="loi">Vui lòng chọn ít nhất 1 cuốn sách</span>';return g;}
-    var goc=156000*g.n,tk=goc-g.tien;
-    el.innerHTML='<div class="dc-row"><b class="dc-goi">'+g.goi+'</b><span class="dc-gia"><s>'+pacoVnd(goc)+'</s> <b class="tien">'+pacoVnd(g.tien)+'</b></span></div><div class="dc-sub">Tiết kiệm '+pacoVnd(tk)+' · Miễn ship toàn quốc</div>'+(g.n<3?'<div class="goi-goi-y">👉 Chọn đủ 3 cuốn chỉ 298.000đ</div>':'');
+    var goc=156000*g.n*g.sl,tk=goc-g.tien;
+    el.innerHTML='<div class="dc-row"><b class="dc-goi">'+g.goi+(g.sl>1?' × '+g.sl:'')+'</b><span class="dc-gia"><s>'+pacoVnd(goc)+'</s> <b class="tien">'+pacoVnd(g.tien)+'</b></span></div><div class="dc-sub">Tiết kiệm '+pacoVnd(tk)+' · Miễn ship toàn quốc</div>'+(g.n<3?'<div class="goi-goi-y">👉 Chọn đủ 3 cuốn chỉ 298.000đ</div>':'');
     return g;
 }
 function pacoGoForm(){
@@ -1133,6 +1153,7 @@ function pacoChonGoi(codes){
 }
 document.addEventListener('DOMContentLoaded',function(){
     document.querySelectorAll('.chon-cb').forEach(function(c){c.addEventListener('change',pacoCapNhat);});
+    var sl=document.getElementById('fSoLuong');if(sl)sl.addEventListener('input',pacoCapNhat);
     pacoCapNhat();
 });
 </script>
@@ -1192,7 +1213,7 @@ document.addEventListener("DOMContentLoaded",function(){
                 setTimeout(function(){submitBtn.disabled=false;submitBtn.innerHTML="HOÀN TẤT ĐẶT HÀNG";msg.classList.add('hidden');},5000);
             };
             /* ECO 11/12: gửi đơn về hệ chung với app KOC (api.duongdenbinhyen.com) — Ông Paco chốt mọi landing về 1 sheet */
-            fetch("https://api.duongdenbinhyen.com/",{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'datDon',nguon:formData.get("Nguon_Don")||'sach.html',ref:'',ten:formData.get("Họ và Tên"),sdt:formData.get("Số điện thoại"),diaChi:diaChiGop,soCuon:g.n,soLuong:1,sach:g.sach,bot:formData.get('confirm_email')||'',ghiChu:'',ip:window.clientIP||(typeof clientIP!=='undefined'?clientIP:'')})})
+            fetch("https://api.duongdenbinhyen.com/",{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'datDon',nguon:formData.get("Nguon_Don")||'sach.html',ref:pacoRef(document.getElementById('fKoc').value),ten:formData.get("Họ và Tên"),sdt:formData.get("Số điện thoại"),diaChi:diaChiGop,soCuon:g.n,soLuong:g.sl,sach:g.sach,bot:formData.get('confirm_email')||'',ghiChu:document.getElementById('fGhiChu').value,ip:window.clientIP||(typeof clientIP!=='undefined'?clientIP:'')})})
             .then(function(r){return r.text();})
             .then(function(kq){_xong(kq);_thanhCong();})
             .catch(function(err){console.error('Không đọc được phản hồi sheet:',err);_xong('');_thanhCong();});
@@ -1286,5 +1307,14 @@ window.addEventListener('load',function(){
 
 
 <script id="pc-anh-cho">/* ECO 05/12: gắn ảnh thật sau khi trang tải xong 1 giây */(function(){function go(){document.querySelectorAll("img[data-pc-src]").forEach(function(i){if(i.getAttribute("data-pc-srcset"))i.setAttribute("srcset",i.getAttribute("data-pc-srcset"));i.src=i.getAttribute("data-pc-src");i.removeAttribute("data-pc-src");i.removeAttribute("data-pc-srcset");});}if(document.readyState==="complete")setTimeout(go,1000);else window.addEventListener("load",function(){setTimeout(go,1000);});})();</script>
+<script>/* ECO 11/12: mã KOC (ref) + ô ghi chú tự giãn — giống koc.html */
+function pacoRef(v){return String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);}
+(function(){var o=document.getElementById('fKoc'),ref='';if(!o)return;
+try{ref=pacoRef(new URLSearchParams(location.search).get('ref'));}catch(e){}
+try{if(ref)localStorage.setItem('paco_koc_ref',ref);else ref=pacoRef(localStorage.getItem('paco_koc_ref'));}catch(e){}
+if(ref)o.value=ref;
+o.addEventListener('change',function(){var v=pacoRef(o.value);o.value=v;try{if(v)localStorage.setItem('paco_koc_ref',v);}catch(e){}});})();
+(function(){var t=document.getElementById("fGhiChu");if(!t)return;function g(){t.style.height="auto";t.style.height=t.scrollHeight+(t.offsetHeight-t.clientHeight)+"px"}t.addEventListener("input",g);g()})();
+</script>
 </body>
 </html>
