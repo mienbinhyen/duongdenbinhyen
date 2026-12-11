@@ -2784,11 +2784,17 @@ document.addEventListener('DOMContentLoaded',function(){
         .stats-label { font-size: 15px; }
         .stats-value { font-size: 16px; }
     }
-    .paco-stats-box { gap: 40px !important; }
-    .stats-cot { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-    .stats-bct { display: flex; flex-shrink: 0; }
+    body .paco-stats-box { gap: 0 !important; padding: 7px 0 !important; }
+    .stats-cot { flex: 1 1 0; min-width: 0; display: grid; justify-content: center; gap: 0; }
+    .stats-cot .stats-label { font-size: 19px; line-height: 1.2; }
+    .stats-cot .stats-value { font-size: 20px; line-height: 1.2; }
+    .stats-bct { flex: 1 1 0; min-width: 0; display: flex; justify-content: center; }
+    .stats-bct img { height: 52px !important; width: auto; display: block; }
     @media (max-width: 600px) {
-        .paco-stats-box { gap: 16px !important; }
+        body .paco-stats-box { gap: 0 !important; padding: 3px 0 !important; }
+        .stats-cot .stats-label { font-size: 13px; line-height: 1.2; }
+        .stats-cot .stats-value { font-size: 14px; line-height: 1.2; }
+        .stats-bct img { height: 36px !important; }
     }
 </style>
 
