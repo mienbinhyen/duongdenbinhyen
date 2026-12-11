@@ -989,9 +989,18 @@
      ĐỒNG HỒ GIỜ VN & SỐ NGƯỜI ĐANG XEM
      ============================================================ -->
 <div class="paco-stats-box">
+    <span class="bct-logo" title="Đã xác nhận với Bộ Công Thương" onclick="var t=Date.now();if(t-(this._t||0)<450){window.open('https://online.gov.vn/nen-tang/cc7cdafc-2036-4f52-9cd9-2a9572539955','_blank','noopener');this._t=0;}else{this._t=t;}"><img src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png" alt="Đã xác nhận" style="height:44px;" /></span>
+    <div class="bct-cot">
     <div class="stats-item">🕒 Giờ VN: <span id="paco-clock" style="color:var(--red-cta);font-weight:bold">--:--:--</span></div>
     <div class="stats-item">👥 Đang xem: <span id="paco-counter" style="color:var(--red-cta);font-weight:bold">--</span></div>
+    </div>
 </div>
+<style>
+    .paco-stats-box { align-items: center; gap: 14px !important; }
+    .bct-logo { display: flex; cursor: default; -webkit-tap-highlight-color: transparent; }
+    .bct-logo img { height: 52px !important; width: auto; display: block; }
+    .bct-cot { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+</style>
 
 </main>
 
