@@ -974,7 +974,7 @@ window.fetch=function(u,o){if(typeof u!=="string"||u.indexOf(G)!==0)return goc(u
         <input type="hidden" name="Sách đã chọn" id="fSach" value="">
         <input type="hidden" name="Tổng tiền" id="fTien" value="">
         <div class="paco-input-wrapper">
-            <input type="text" name="Họ và Tên" class="paco-input" placeholder="Họ và tên Người Nhận" required>
+            <input type="text" name="Họ và Tên" maxlength="50" class="paco-input" placeholder="Họ và tên Người Nhận" required>
         </div>
         <div style="text-align:center;font-size:11.5px;color:#0d3b7a;font-weight:600;margin:-8px 0 6px 0;">📞 Vui lòng nghe máy, chúng tôi sẽ gọi xác nhận trước khi gửi sách!</div>
         <div class="paco-input-wrapper">
@@ -982,14 +982,14 @@ window.fetch=function(u,o){if(typeof u!=="string"||u.indexOf(G)!==0)return goc(u
         </div>
         <div style="text-align:left;font-size:11.5px;color:#0d3b7a;font-weight:600;margin:0 0 6px 0;">📍 Địa chỉ sau sáp nhập xã/huyện/tỉnh</div>
         <div class="paco-input-wrapper">
-            <input type="text" name="Số nhà, thôn xóm" class="paco-input" placeholder="Số nhà, Tên Đường (thôn/xóm)" required>
+            <input type="text" name="Số nhà, thôn xóm" maxlength="100" class="paco-input" placeholder="Số nhà, Tên Đường (thôn/xóm)" required>
         </div>
         <div class="paco-input-wrapper" style="display:flex;gap:10px;">
-            <input type="text" name="Xã Phường" class="paco-input" style="flex:1;min-width:0;" placeholder="Xã/Phường" required>
-            <input type="text" name="Tỉnh Thành phố" class="paco-input" style="flex:1;min-width:0;" placeholder="Thành phố/Tỉnh" required>
+            <input type="text" name="Xã Phường" maxlength="50" class="paco-input" style="flex:1;min-width:0;" placeholder="Xã/Phường" required>
+            <input type="text" name="Tỉnh Thành phố" maxlength="50" class="paco-input" style="flex:1;min-width:0;" placeholder="Thành phố/Tỉnh" required>
         </div>
         <div class="paco-input-wrapper">
-            <textarea id="fGhiChu" class="paco-input" maxlength="500" rows="1" placeholder="Ghi chú cho đơn hàng (nếu có)" style="font-family:Arial,sans-serif;resize:none;overflow:hidden;min-height:0;line-height:1.4;"></textarea>
+            <textarea id="fGhiChu" class="paco-input" maxlength="200" rows="1" placeholder="Ghi chú cho đơn hàng (nếu có)" style="font-family:Arial,sans-serif;resize:none;overflow:hidden;min-height:0;line-height:1.4;"></textarea>
         </div>
         <div class="chon-sach">
             <div class="chon-sach-title">Chọn sách bạn muốn nhận</div>
