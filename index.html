@@ -2794,11 +2794,12 @@ document.addEventListener('DOMContentLoaded',function(){
     .stats-cot, .stats-bct { flex: 0 0 calc((var(--khung) - 30px) / 2); }
     body .paco-stats-box { column-gap: 30px !important; }
     @media (max-width: 600px) {
-        body .paco-stats-box { gap: 0 !important; padding: 3px 48px 3px 0 !important; }
-        .stats-cot, .stats-bct { flex: 1 1 0 !important; }
-        .stats-cot .stats-label { font-size: 13px; line-height: 1.2; }
-        .stats-cot .stats-value { font-size: 14px; line-height: 1.2; }
-        .stats-bct img { height: 42px !important; }
+        body .paco-stats-box { gap: 0 !important; padding: 4px 58px 4px 0 !important; }
+        .stats-bct { flex: 1 1 0 !important; }
+        .stats-cot { flex: 0 0 auto !important; padding: 0 4px 0 12px; column-gap: 4px; }
+        .stats-cot .stats-label { font-size: 14px; line-height: 1.3; }
+        .stats-cot .stats-value { font-size: 15px; line-height: 1.3; }
+        .stats-bct img { height: 44px !important; }
     }
 </style>
 
