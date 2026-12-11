@@ -2788,9 +2788,12 @@ document.addEventListener('DOMContentLoaded',function(){
     }
     body .paco-stats-box { display: block !important; padding: 7px 0 !important; }
     .stats-trong { display: flex !important; align-items: center; justify-content: flex-start; gap: 0; padding-top: 0 !important; padding-bottom: 0 !important; }
-    .stats-bct { order: -1; flex: 0 0 auto; display: flex; padding-right: 28px; }
+    .stats-trong { gap: 30px !important; }
+    .stats-bct { order: -1; flex: 1 1 0; min-width: 0; display: flex; position: relative; }
+    .stats-bct::after { content: ""; position: absolute; right: -15px; top: 0; bottom: 0; border-left: 1px solid rgba(255,255,255,.22); }
     .stats-bct img { height: 60px !important; width: auto; display: block; }
-    .stats-cot { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: auto auto; justify-content: start; align-content: center; align-items: baseline; column-gap: 6px; row-gap: 0; border-left: 1px solid rgba(255,255,255,.22); padding-left: 24px; }
+    .stats-cot { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: auto auto; justify-content: start; align-content: center; align-items: baseline; column-gap: 6px; row-gap: 0; }
+    .stats-cot { flex: 1 1 0; }
     .stats-cot .stats-item { display: contents; }
     .stats-cot .stats-label { font-size: 19px; line-height: 1.2; }
     .stats-cot .stats-value { font-size: 20px; line-height: 1.2; }
@@ -2800,7 +2803,10 @@ document.addEventListener('DOMContentLoaded',function(){
     @media (max-width: 600px) {
         body .paco-stats-box { padding: 4px 0 !important; }
         .stats-trong { padding-right: 58px !important; }
-        .stats-bct { padding-right: 12px; }
+        .stats-trong { gap: 0 !important; }
+        .stats-bct { flex: 0 0 auto; padding-right: 12px; }
+        .stats-bct::after { display: none; }
+        .stats-cot { flex: 1 1 auto; border-left: 1px solid rgba(255,255,255,.22); }
         .stats-bct img { height: 44px !important; }
         .stats-cot { padding-left: 12px; column-gap: 4px; }
         .stats-cot .stats-label { font-size: 14px; line-height: 1.3; }
