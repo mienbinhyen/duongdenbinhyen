@@ -2745,6 +2745,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 <div class="paco-stats-box">
+    <div class="stats-cot">
     <div class="stats-item">
         <span class="stats-label">🕒 Giờ VN :</span>
         <span id="paco-clock" class="stats-value">--:--:--</span>
@@ -2753,6 +2754,8 @@ document.addEventListener('DOMContentLoaded',function(){
         <span class="stats-label">👥 Lượt truy cập:</span>
         <span id="paco-counter" class="stats-value">--</span>
     </div>
+    </div>
+    <a class="stats-bct" href="https://online.gov.vn/nen-tang/cc7cdafc-2036-4f52-9cd9-2a9572539955" target="_blank" title="Đã xác nhận với Bộ Công Thương"><img src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png" alt="Đã xác nhận" style="height:44px;" /></a>
 </div>
 
 <style>
@@ -2780,6 +2783,12 @@ document.addEventListener('DOMContentLoaded',function(){
         .paco-stats-box { gap: 8px; }
         .stats-label { font-size: 15px; }
         .stats-value { font-size: 16px; }
+    }
+    .paco-stats-box { gap: 40px !important; }
+    .stats-cot { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+    .stats-bct { display: flex; flex-shrink: 0; }
+    @media (max-width: 600px) {
+        .paco-stats-box { gap: 16px !important; }
     }
 </style>
 
