@@ -1195,6 +1195,8 @@ document.addEventListener("DOMContentLoaded",function(){
             var _loiGui=function(){submitBtn.disabled=false;submitBtn.innerHTML="GỬI LẠI ĐƠN HÀNG";var t=document.getElementById('pacoLoiGui');if(!t){t=document.createElement('div');t.id='pacoLoiGui';t.style.cssText='color:#b30000;text-align:center;margin:8px 0;font-size:14.5px;';submitBtn.parentNode.insertBefore(t,submitBtn.nextSibling);}t.textContent='Chưa gửi được đơn. Quý khách bấm gửi lại hoặc gọi 0933 22 33 01.';};
             var _xong=function(kq){
                 if(/Trùng|NOMeta|Spam/.test(kq||'')){return;}
+                /* ECO 12/12: Chuyển đổi nâng cao Google Ads (Ông Paco duyệt) — gửi SĐT + họ tên, Google tự mã hóa */
+                try{if(typeof gtag==='function'){var _so=String(formData.get("Số điện thoại")||'').replace(/\D/g,'').replace(/^84/,'').replace(/^0/,'');var _ud={};if(_so.length>=9)_ud.phone_number='+84'+_so;if(_fn&&_ln)_ud.address={first_name:_fn,last_name:_ln,country:'VN'};if(_ud.phone_number||_ud.address)gtag('set','user_data',_ud);}}catch(e){}
                 if(typeof gtag==='function'){gtag('event','conversion',{'send_to':'AW-18152807118/6X77CKC53aocEM61989D','value':g.tien,'currency':'VND','transaction_id':'PACO'+Date.now()});}
                 fetch('https://meta-capi-paco.tgthiennhan.workers.dev/',{method:'POST',mode:'no-cors',body:new URLSearchParams({event_name:'Purchase',value:g.tien,currency:'VND',action_source:'website'})});
             };
