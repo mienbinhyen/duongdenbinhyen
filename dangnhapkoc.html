@@ -1128,13 +1128,21 @@ function kiemTrungDk(nut){["email","sdt"].forEach(k=>$("lt-"+k).hidden=true);
   dangKyNhanh(nut)}).catch(loi)}
 /* ECO 23/11: đăng ký nhanh — chưa cần CCCD, tài khoản ngân hàng; ký hợp đồng sau khi kênh được duyệt */
 function guiPinDk(nut){const m=$("f-email").value.trim();if(!m)return bao("Nhập email trước");$("dk-spam").hidden=false;guiNgay("guiPin",{muc:"ky",email:m,ten:$("f-ten").value.trim(),sdt:$("f-sdt").value.trim()},nut,{bao:"Đã gửi mã PIN tới "+m,dem:60})}
+/* ECO 13/12: Hoàn tất đăng ký gửi kèm SĐT, email, tên (chỉ gửi từ trình duyệt; máy chủ meta-capi-paco chỉ dành cho Mua hàng) để Facebook khớp khách tốt hơn. Lỗi gì cũng bỏ qua */
+function pacoCR(ten,sdt,email){try{if(!window.fbq)return;
+ const s=String(sdt||"").replace(/\D/g,""),ph=/^0\d{9}$/.test(s)?s.replace(/^0/,"84"):"",em=String(email||"").trim().toLowerCase();
+ const t=String(ten||"").normalize("NFC").trim().toLowerCase().replace(/[^\p{L}\s]/gu,"").replace(/\s+/g," ").split(" ");
+ const fn=t[0]?t[t.length-1]:"",ln=t.length>1?t[0]:"";
+ const am={country:"vn"};if(ph){am.ph=ph;am.external_id=s}if(em)am.em=em;if(fn)am.fn=fn;if(ln)am.ln=ln;
+ fbq("init","935549958850787",am);fbq("track","CompleteRegistration");
+}catch(e){}}
 function dangKyNhanh(nut){const v=i=>$(i).value.trim();if(nut.disabled)return;nut.disabled=true;const chu=nut.textContent;nut.textContent="Đang gửi…";
  const body=JSON.stringify({a:"dangKy",hoTen:v("f-ten"),sdt:v("f-sdt"),email:v("f-email"),link:v("f-link"),follow:v("f-follow"),kenh:v("f-kenh"),diaChi:v("f-dc"),dn:v("f-dn"),mk:$("f-mk").value,pin:v("dk-pin")});
  const mo=()=>setTimeout(()=>{nut.disabled=false;nut.textContent=chu},3000),yc={method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body};
  let f;try{f=fetch(API_URL,Object.assign({keepalive:true},yc))}catch(x){f=fetch(API_URL,yc)}
  f.catch(()=>fetch(API_URL,yc)).then(r=>r.json()).then(d=>{
   if(!d||!d.ok){mo();return bao(String(d&&d.loi||"Có lỗi, vui lòng thử lại"))}
-  const dn=v("f-dn");$("dk-1").reset();$("dk-spam").hidden=true;nut.disabled=false;nut.textContent=chu;$("dn-ten").value=dn;location.hash="dang-nhap";try{window.fbq&&fbq("track","CompleteRegistration");window.ttq&&ttq.track("CompleteRegistration")}catch(e){};bao("Đăng ký thành công. Mã KOC của bạn: "+d.ma+". Mời bạn đăng nhập.")
+  const dn=v("f-dn"),_t=v("f-ten"),_s=v("f-sdt"),_e=v("f-email");$("dk-1").reset();$("dk-spam").hidden=true;nut.disabled=false;nut.textContent=chu;$("dn-ten").value=dn;location.hash="dang-nhap";try{pacoCR(_t,_s,_e)}catch(e){};try{window.ttq&&ttq.track("CompleteRegistration")}catch(e){};bao("Đăng ký thành công. Mã KOC của bạn: "+d.ma+". Mời bạn đăng nhập.")
  }).catch(()=>{mo();bao("Không kết nối được máy chủ. Vui lòng thử lại.")})}
 ["f-email","f-sdt"].forEach(i=>{const o=document.getElementById(i);if(o)o.addEventListener("input",()=>$("lt-"+(i==="f-email"?"email":"sdt")).hidden=true)});
 /* ECO 23/11: bước 2 — KOC đã đăng ký nhanh bổ sung thông tin và ký hợp đồng ngay trong mục Hợp đồng */

@@ -954,7 +954,7 @@
         </div>
         <div style="text-align:center;font-size:11px;color:#0d3b7a;font-weight:600;margin:-8px 0 6px 0;">📞 Vui lòng nghe máy, chúng tôi sẽ gọi xác nhận trước khi gửi sách!</div>
         <div class="paco-input-wrapper">
-        <input type="tel" name="Số điện thoại" class="paco-input" placeholder="Số điện thoại - nhập đủ 10 số" required onfocus="if(!window.icSent&&typeof fbq==='function'){window.icSent=1;var g=pacoGoi();fbq('track','InitiateCheckout',{content_ids:g.ids,content_type:'product',currency:'VND',value:g.tien,num_items:g.n*(g.sl||1)});}">
+        <input type="tel" name="Số điện thoại" class="paco-input" placeholder="Số điện thoại - nhập đủ 10 số" required oninput="pacoIC(this)">
         </div>
         <div style="text-align:left;font-size:11px;color:#0d3b7a;font-weight:600;margin:0 0 6px 0;">📍 Địa chỉ sau sáp nhập xã/huyện/tỉnh</div>
         <div class="paco-input-wrapper">
@@ -1280,7 +1280,9 @@ window.addEventListener('load',function(){
 window.addEventListener('load',function(){
     setTimeout(function(){
         !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.defer=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init','935549958850787');
+        /* ECO 13/12: khách quay lại (đã từng nhập SĐT trên trang) thì gửi kèm SĐT cho Facebook khớp khách */
+        var _amCu={};try{var _sCu=localStorage.getItem('paco_sdt')||'';if(/^0\d{9}$/.test(_sCu)){_amCu={ph:_sCu.replace(/^0/,'84'),external_id:_sCu,country:'vn'};}}catch(e){}
+        fbq('init','935549958850787',_amCu);
         fbq('set','autoConfig',false,'935549958850787');
         fbq('track','PageView');
         /* ECO-ADD: ViewContent kèm cả 3 ID (Combo + 2 sản phẩm lẻ) để khớp Catalog Facebook */
@@ -1288,6 +1290,18 @@ window.addEventListener('load',function(){
         /* END ECO-ADD */
     },3000);
 });
+/* ECO 13/12: Bắt đầu thanh toán — báo khi khách nhập đủ 10 số điện thoại (trước là lúc bấm vào ô), gửi kèm SĐT + tên để Facebook khớp khách tốt hơn. Chỉ gửi từ trình duyệt (máy chủ meta-capi-paco chỉ dành cho Mua hàng) */
+function pacoIC(el){try{
+    if(window.icSent||typeof fbq!=='function')return;
+    var s=String(el.value||'').replace(/\D/g,'');if(!/^0\d{9}$/.test(s))return;
+    window.icSent=1;
+    try{localStorage.setItem('paco_sdt',s);}catch(e){}
+    var g=pacoGoi(),am={country:'vn',ph:s.replace(/^0/,'84'),external_id:s};
+    var t=String((el.form&&el.form.elements['Họ và Tên']||{}).value||'').normalize('NFC').trim().toLowerCase().replace(/[^\p{L}\s]/gu,'').replace(/\s+/g,' ').split(' ');
+    if(t[0]){am.fn=t[t.length-1];if(t.length>1)am.ln=t[0];}
+    fbq('init','935549958850787',am);
+    fbq('track','InitiateCheckout',{content_ids:g.ids,content_type:'product',currency:'VND',value:g.tien,num_items:g.n*(g.sl||1)});
+}catch(e){}}
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=935549958850787&ev=PageView&noscript=1"></noscript>
 
